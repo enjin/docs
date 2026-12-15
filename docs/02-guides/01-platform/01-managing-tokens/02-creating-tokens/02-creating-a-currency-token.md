@@ -1,6 +1,7 @@
 ---
 title: "Creating a Currency Token"
 slug: "../creating-a-currency-token"
+description: "Create a currency token that supports fractional values, for in-game currencies on the Enjin Platform."
 ---
 
 import GlossaryTerm from '@site/src/components/GlossaryTerm';

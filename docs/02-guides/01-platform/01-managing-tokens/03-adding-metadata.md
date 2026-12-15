@@ -1,7 +1,7 @@
 ---
 title: "Adding Metadata"
 slug: "adding-metadata"
-description: "Learn how to create currency tokens using Enjin's platform, perfect for powering blockchain economies within games and applications."
+description: "Add metadata to your collections and tokens, with on-chain attributes or an off-chain JSON file."
 ---
 
 import GlossaryTerm from '@site/src/components/GlossaryTerm';
