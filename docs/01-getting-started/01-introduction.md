@@ -8,31 +8,31 @@ import GlossaryTerm from '@site/src/components/GlossaryTerm';
 
 ![Welcome to the Enjin Ecosystem](/img/getting-started/enjin-ecosystem.png)
 
-Welcome to Enjin! You're stepping into a comprehensive ecosystem designed for building the next generation of games and applications powered by <GlossaryTerm id="non_fungible_tokens" /> (NFTs). This page provides an overview of what Enjin offers, its key components, and the powerful capabilities you can leverage.
+Enjin is an ecosystem for building games and applications that use <GlossaryTerm id="non_fungible_tokens" /> (NFTs). This page gives an overview of its components and what you can build with them.
 
 ## What is Enjin?
 
-Enjin is a pioneering <GlossaryTerm id="blockchain" /> platform engineered to support the dynamic activity, numerous digital items, and high performance demanded by modern games and applications. Its most distinctive feature is the **native integration of <GlossaryTerm id="nft" />s at the <GlossaryTerm id="blockchain" />'s protocol level**. This foundational design significantly simplifies development, enhances security, and facilitates true digital ownership, making it easier than ever to create, manage, and integrate <GlossaryTerm id="nft" />s.
+Enjin is a <GlossaryTerm id="blockchain" /> platform built for games and applications. Its most distinctive feature is the **native integration of <GlossaryTerm id="nft" />s at the <GlossaryTerm id="blockchain" />'s protocol level**. Creating, managing and transferring <GlossaryTerm id="nft" />s are built-in features of the network.
 
 ## Understanding the Enjin Ecosystem
-Enjin is more than just a <GlossaryTerm id="blockchain" />; it's a suite of interconnected tools and services designed to work together seamlessly:
+Enjin is a <GlossaryTerm id="blockchain" /> and a set of tools and services built around it:
 
 <div class="video-container">
     <iframe width="560" height="315" src="https://www.youtube.com/embed/ZJ_KK-J_N7w?si=CXUhWJDdVMXJ0vYK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-- **Enjin Blockchain:** The core of the ecosystem, <GlossaryTerm id="enjin_blockchain" /> is a **<GlossaryTerm id="pos" />, dual-layer chain** built for **scalability, security, and ease of use** in game and app development. As a purpose-built <GlossaryTerm id="blockchain" /> for these applications, its protocol-level <GlossaryTerm id="nft" /> functionalities optimize creation, management, and transactions, ensuring efficiency and reliability.
-*[Learn more about Enjin Blockchain Architecture](/04-enjin-blockchain/04-enjin-blockchain.md)*
-- **The <GlossaryTerm id="enjin_platform" />:** This platform is your primary gateway to the <GlossaryTerm id="enjin_blockchain" />. Its robust <GlossaryTerm id="graphql" /> API allows you to manage digital assets, interact with users, and implement <GlossaryTerm id="blockchain" /> features without requiring deep <GlossaryTerm id="blockchain" /> expertise.
+- **Enjin Blockchain:** <GlossaryTerm id="enjin_blockchain" /> is a <GlossaryTerm id="pos" /> network made up of Enjin Relaychain, which handles security, staking and governance, and Enjin Matrixchain, where <GlossaryTerm id="nft" />s live.
+*[Learn more about Enjin Blockchain](/04-enjin-blockchain/04-enjin-blockchain.md)*
+- **The <GlossaryTerm id="enjin_platform" />:** The platform is your gateway to the <GlossaryTerm id="enjin_blockchain" />. Its <GlossaryTerm id="graphql" /> API lets you manage digital assets and interact with users without deep <GlossaryTerm id="blockchain" /> expertise.
 *[Explore the API Reference](/03-api-reference/03-api-reference.md)*
 - **Software Development Kits (SDKs) & Code Snippets:** To accelerate your development, Enjin offers official **[<GlossaryTerm id="sdk" />s](/02-guides/01-platform/04-software-development-kit/04-software-development-kit.md) (primarily in C# and C++)**. You'll also find **code snippets for common actions in <GlossaryTerm id="graphql" />, cURL, JavaScript, Node.js, and Python**. These resources include comprehensive documentation and examples to streamline integration.
 *[Check out the SDKs page](/02-guides/01-platform/04-software-development-kit/04-software-development-kit.md)*
 - **Key Enjin Products:**
-  - **<GlossaryTerm id="enjin_wallet" />:** A secure, user-friendly mobile wallet for storing, managing, and trading <GlossaryTerm id="nft" />s and other digital assets from the Enjin ecosystem and beyond.
+  - **<GlossaryTerm id="enjin_wallet" />:** The mobile wallet for Enjin Blockchain. Players use it to hold <GlossaryTerm id="nft" />s and ENJ, and to approve requests from your game.
 *[Learn more about the Enjin Wallet](/06-enjin-products/03-enjin-wallet.md)*
-  - **<GlossaryTerm id="nft_io" />:** The official marketplace for the Enjin ecosystem, where users can discover, buy, sell, and trade <GlossaryTerm id="nft" />s, fostering a vibrant economy for your digital assets.
-  *[Visit NFT.io](https://nft.io)*
-  - **<GlossaryTerm id="enjin_beam" />:** A powerful marketing tool for distributing <GlossaryTerm id="nft" />s in bulk via QR codes, links, or other methods—ideal for airdrops, rewards, and promotional campaigns.
+  - **<GlossaryTerm id="nft_io" />:** The marketplace for Enjin Blockchain, where users browse collections, list <GlossaryTerm id="nft" />s and make offers.
+  *[Learn more about NFT.io](/06-enjin-products/04-nftio-marketplace.md)*
+  - **<GlossaryTerm id="enjin_beam" />:** A tool for distributing <GlossaryTerm id="nft" />s through QR codes, for giveaways, rewards and promotional campaigns.
   *[Discover Enjin Beam](/06-enjin-products/05-beam.md)*
 
 ## What You Can Achieve with Enjin
