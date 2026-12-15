@@ -14,7 +14,7 @@ This is especially important in gaming and app development as it enables you to 
 For example, if a user has a particular token in their wallet, they might gain access to exclusive in-game items or features within an app, enhancing the user experience and adding value to the tokens.
 
 :::info What you'll need:
-- An [Enjin Platform Account](/01-getting-started/04-using-the-enjin-platform.md).
+- An [Enjin Platform Account](/01-getting-started/02-quick-start-guide.md).
 :::
 
 :::tip Best Practices

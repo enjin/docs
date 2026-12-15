@@ -24,7 +24,7 @@ Many games onboard new players with [Managed Wallets](/02-guides/01-platform/02-
 :::
 
 :::info What you'll need:
-- An [Enjin Platform Account](/01-getting-started/04-using-the-enjin-platform.md).
+- An [Enjin Platform Account](/01-getting-started/02-quick-start-guide.md).
 - A user with the [Enjin Wallet app](https://enjin.io/wallet) installed.
 - For the example request on this page: a [Token](/02-guides/01-platform/01-managing-tokens/02-creating-tokens/02-creating-tokens.md) held by the user's wallet, and some [Enjin Coin](/06-enjin-products/02-enjin-coin.md) in that wallet to pay for <GlossaryTerm id="transaction_fees" />.
 :::

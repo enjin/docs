@@ -20,7 +20,7 @@ A tank decides which transactions it pays for using a set of rules. When a trans
 - The tank's rules allow this particular transaction.
 
 :::info What you'll need
-- An [Enjin Platform Account](/01-getting-started/04-using-the-enjin-platform.md) with an API token, used to authenticate the requests below.
+- An [Enjin Platform Account](/01-getting-started/02-quick-start-guide.md) with an API token, used to authenticate the requests below.
 - Some ENJ on Enjin / Canary Matrixchain to fund the tank. You can get cENJ (Canary ENJ) for testing from the [built-in Canary faucet](/01-getting-started/04-using-the-enjin-platform.md#canary-faucet) in the Platform UI.
 :::
 
