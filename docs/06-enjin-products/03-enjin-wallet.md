@@ -1,24 +1,28 @@
 ---
 title: "Enjin Wallet"
 slug: "enjin-wallet"
-description: "Discover the Enjin Mobile Wallet, enabling users to manage blockchain assets, including tokens and NFTs, securely from their smartphones."
+description: "Enjin Wallet is the mobile wallet for Enjin Blockchain. Players use it to hold NFTs and ENJ, approve requests from your game, and claim Enjin Beams."
 ---
+
 ## What is the Enjin Wallet?
 
-The Enjin Wallet underwent a complete overhaul, resulting in enhanced performance, stability, and reliability. It now boasts improved power, speed, and user-friendliness, making it an excellent option for those interested in a blockchain wallet tailored specifically to NFTs, such as game developers, art collectors, and gamers.
+Enjin Wallet is the mobile wallet for Enjin Blockchain, available for Android and iOS. It is self-custodial: each user holds their own keys.
 
-The Enjin Wallet's updated user interface and designs ensure accessibility to users of all backgrounds, providing a secure and seamless solution for storing, trading and transferring NFTs. Additionally, the wallet offers extensive compatibility with multiple cryptocurrencies for storage purposes.
+Players use it to:
 
-## Enjin Wallet 2.0 Demo
-<div class="video-container">
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/xnHsqO4Rj9E?si=XhKu5D42kbB66PVA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</div>
+- Hold ENJ and NFTs on Enjin Relaychain and Enjin Matrixchain.
+- Link their wallet to your game or app, and approve the transaction requests you send.
+- Claim NFTs by scanning [Enjin Beam](/06-enjin-products/05-beam.md) QR codes.
+- Stake ENJ in nomination pools and vote on governance referenda.
 
-Game developers can enjoy seamless integration with the Enjin Platform when using the new Enjin Wallet, as it is fully compatible with the Enjin Blockchain, our API, SDKs, and NFT.io support. This makes the Enjin Wallet an ideal digital wallet for storing, trading and transferring NFTs in a secure and seamless way. With its user-friendly interface and broad cryptocurrency compatibility, the Enjin Wallet is a valuable tool for anyone looking to engage with the Enjin ecosystem.
+## Using Enjin Wallet in Your Game
 
-The Enjin Wallet is not limited to the Enjin Blockchain and also supports a wide range of other blockchains, including BTC, LTC, ETH, BEP20, Polygon, Polkadot, KSM, Doge, ERC20, and other standards. This broad spectrum of compatibility ensures that users can store, trade, and manage a diverse range of digital assets all in one place.
-The Enjin Wallet is available for both Android and iOS devices:
+- **Link a player's wallet:** Generate a linking code and show its QR code. The player scans it with Enjin Wallet and approves the connection. See [Linking a User's Wallet](/02-guides/01-platform/02-managing-users/01-sending-wallet-requests.md#linking-a-users-wallet).
+- **Send transaction requests:** Create a transaction with the linked wallet as the signer. The player approves or rejects it in the app. See [Sending Wallet Requests](/02-guides/01-platform/02-managing-users/01-sending-wallet-requests.md).
+- **Read a player's inventory:** Once you know a player's address, read the tokens they hold. See [Reading User Wallets](/02-guides/01-platform/02-managing-users/02-reading-user-wallets.md).
+- **Move players to self-custody:** Players who start with a managed wallet can move their items to their own Enjin Wallet. See [Sweeping a Managed Wallet](/02-guides/01-platform/02-managing-users/03-using-managed-wallets.md#sweeping-a-managed-wallet).
 
-Download from [Google Play](https://play.google.com/store/apps/details?id=com.enjin.mobile.wallet&hl=en&gl=US&pli=1)
+## Download
 
-Download from the [App Store](https://apps.apple.com/us/app/enjin-nft-crypto-wallet/id1349078375)
+- [Google Play](https://play.google.com/store/apps/details?id=com.enjin.mobile.wallet)
+- [App Store](https://apps.apple.com/us/app/enjin-nft-crypto-wallet/id1349078375)

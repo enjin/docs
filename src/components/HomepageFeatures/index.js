@@ -17,10 +17,10 @@ const FeatureList = [
     buttonText: 'View Guides',
   },
   {
-    title: 'Enjin Tech-Stack',
+    title: 'Enjin Ecosystem',
     description: 'Understand the complete Enjin ecosystem. Get a high-level overview of how the Enjin Blockchain, Platform APIs, SDKs, Wallet, and Marketplace interconnect.',
-    link: 'enjin-products/enjin-tech-stack',
-    buttonText: 'View Tech-Stack',
+    link: 'getting-started/introduction',
+    buttonText: 'View Overview',
   },
   {
     title: 'API Reference',

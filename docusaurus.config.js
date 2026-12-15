@@ -37,6 +37,23 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {from: '/enjin-products/enjin-tech-stack', to: '/getting-started/introduction'},
+          {from: '/enjin-blockchain/enjin-relaychain', to: '/enjin-blockchain/infrastructure'},
+          {from: '/enjin-blockchain/enjin-matrixchain', to: '/enjin-blockchain/infrastructure'},
+          {
+            from: '/guides/platform/advanced-mechanics/enforced-rarity',
+            to: '/guides/platform/managing-tokens/creating-collections',
+          },
+        ],
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',

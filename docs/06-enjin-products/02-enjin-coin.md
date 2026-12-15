@@ -1,32 +1,38 @@
 ---
 title: "Enjin Coin"
 slug: "enjin-coin"
-description: "Learn about Enjin Coin, the cryptocurrency powering blockchain-based assets and transactions within the Enjin Ecosystem, from games to applications."
+description: "Enjin Coin (ENJ) is the native coin of Enjin Blockchain. It pays transaction fees and storage deposits, and is used for staking, governance and ENJ infusion."
 ---
 
 import GlossaryTerm from '@site/src/components/GlossaryTerm';
 
-Enjin Coin (ENJ) is the native coin of the Enjin Blockchain, serving as the main token for performing actions and facilitating transactions on the network (staking, marketplace, governance, etc.)
-It is used to pay <GlossaryTerm id="transaction_fees" />  (also known as <GlossaryTerm id="gas" />), <GlossaryTerm id="storage_deposit" />, and to add <GlossaryTerm id="enj_infusion" /> to <GlossaryTerm id="multitoken" />s on the <GlossaryTerm id="enjin_blockchain" />.
+Enjin Coin (ENJ) is the native coin of the <GlossaryTerm id="enjin_blockchain" />. It exists on both Enjin Relaychain and Enjin Matrixchain, and can be teleported between them.
 
-Enjin <GlossaryTerm id="coin" /> can come in three different forms:
+## What ENJ Is Used For
 
-- **<GlossaryTerm id="enj" />:** This is the native version of Enjin Coin. You can buy it on cryptocurrency exchanges and use it for each <GlossaryTerm id="blockchain" /> <GlossaryTerm id="transaction" /> or use it to create new <GlossaryTerm id="multitoken" />s on the Enjin Blockchain <GlossaryTerm id="mainnet" />.
-- **cENJ:** This is the <GlossaryTerm id="testnet" /> version of Enjin Coin. It's available for free from the [built-in Canary faucet](/01-getting-started/04-using-the-enjin-platform.md#canary-faucet) in the Enjin Platform UI and can be used just like ENJ for transactions and minting <GlossaryTerm id="multitoken" />s, but on the Enjin Canary Testnet.
-- **sENJ:** sENJ represents staked ENJ. It's issued to you when you [stake your ENJ](/02-guides/02-blockchain/01-relaychain/04-joining-nomination-pools.md) and is destroyed when you unstake. You can <GlossaryTerm id="stake" /> your ENJ into a <GlossaryTerm id="validator" /> or <GlossaryTerm id="collator" />. Once you've received your sENJ from staking, it can be [traded for ENJ](/04-enjin-blockchain/02-enjin-relaychain/02-stake-exchange-pallet.md).
+- **Transaction fees:** Every transaction pays its <GlossaryTerm id="transaction_fees" /> in ENJ. A [fuel tank](/02-guides/01-platform/02-managing-users/04-using-fuel-tanks.md) can pay fees on behalf of your users.
+- **Storage deposits:** Creating collections, tokens and attributes reserves ENJ as a <GlossaryTerm id="storage_deposit" />.
+- **ENJ infusion:** ENJ can be locked inside a <GlossaryTerm id="multitoken" /> as its backing value. See [ENJ Infusion](#enj-infusion) below.
+- **Staking:** ENJ is staked in nomination pools on Enjin Relaychain. See [Validator Staking](/04-enjin-blockchain/02-enjin-relaychain/01-validator-staking.md).
+- **Governance:** ENJ holders vote on referenda.
 
-## ENJ Infusion
+## Forms of ENJ
 
-Infusing ENJ to a <GlossaryTerm id="multitoken" /> is the process of locking Enjin Coin (ENJ) inside each <GlossaryTerm id="multitoken" /> unit as its backing value.
+- **ENJ:** The native coin on the Enjin mainnet.
+- **cENJ:** The testnet version of ENJ, used on the Enjin Canary testnet. It is free from the [built-in Canary faucet](/01-getting-started/04-using-the-enjin-platform.md#canary-faucet) in the Platform UI and works like ENJ for fees, deposits and minting.
+- **sENJ:** Represents ENJ staked in a nomination pool. It is issued when you [stake ENJ](/04-enjin-blockchain/02-enjin-relaychain/01-validator-staking.md) and burned when you unstake.
 
-Here's why it's important:
+## ENJ Infusion {#enj-infusion}
 
-- The <GlossaryTerm id="multitoken" /> holder can melt it at anytime to retrieve the embedded ENJ. This provides intrinsic value for <GlossaryTerm id="multitoken" />s, bringing value besides it's market value.
-- Once a<GlossaryTerm id="multitoken" /> is infused, the infused amount is required to be deposited for each new unit minted, making the asset more scarce.
+Infusing ENJ locks Enjin Coin inside each unit of a <GlossaryTerm id="multitoken" /> as its backing value.
 
-It’s important to note that once a <GlossaryTerm id="multitoken" /> is infused with ENJ, it's infused ENJ amount can increase but it can never be decreased.
+- The holder can melt the token at any time to retrieve the infused ENJ.
+- Once a token is infused, the same amount of ENJ must be infused into every new unit that is minted.
+- The infused amount of a token can be increased. It can never be decreased.
 
-### Minimum Account Balance (Existential Deposit)
+See the [ENJ Infusion guide](/02-guides/01-platform/03-advanced-mechanics/05-enj-infusion.md) for how to infuse tokens through the Enjin Platform.
+
+## Minimum Account Balance (Existential Deposit)
 
 To keep an Enjin Coin Account active on the network, the wallet must hold **at least 0.1 ENJ**. If the balance drops below this threshold, the account may be **automatically deleted** - unless the transfer uses the `keepAlive` flag set to `true`.
 
@@ -38,7 +44,7 @@ When `keepAlive` is set to `true`, the transfer will fail if it would reduce the
 
 Use `keepAlive: true` to **prevent accidental deletion**, especially when transferring most or all of a wallet’s balance.
 
-### Token Account Deposit
+## Token Account Deposit
 
 A <GlossaryTerm id="storage_deposit" /> of 0.01 ENJ is required for each <GlossaryTerm id="multitoken" /> holder.
 This deposit is also known as <GlossaryTerm id="token_account_deposit" />.
