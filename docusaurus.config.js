@@ -45,6 +45,7 @@ const config = {
           {from: '/enjin-products/enjin-tech-stack', to: '/getting-started/introduction'},
           {from: '/enjin-blockchain/enjin-relaychain', to: '/enjin-blockchain/infrastructure'},
           {from: '/enjin-blockchain/enjin-matrixchain', to: '/enjin-blockchain/infrastructure'},
+          {from: '/guides/blockchain/running-enjin-indexer', to: '/enjin-blockchain/infrastructure'},
           {
             from: '/guides/platform/advanced-mechanics/enforced-rarity',
             to: '/guides/platform/managing-tokens/creating-collections',
@@ -140,7 +141,7 @@ const config = {
             to: '/guides/blockchain/running-nodes/about-enjin-blockchain-nodes',
             label: 'Run a Node',
             position: 'left',
-            activeBaseRegex: '^/guides/blockchain/(running-nodes/|running-enjin-indexer)',
+            activeBaseRegex: '^/guides/blockchain/running-nodes/',
           },
           {href: 'https://chatgpt.com/g/g-678f70643d2c8191a78baff699e46e5f-enjin-platform-ai', label: 'AI Assistant', position: 'left'},
           {href: 'https://enjin.io/changelog', label: 'Changelog', position: 'left'},

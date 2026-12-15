@@ -235,7 +235,6 @@ const sidebars = {
             'guides/blockchain/running-nodes/operating-relaychain-validator/how-to-stop-validating',
           ],
         },
-        'guides/blockchain/running-enjin-indexer',
       ],
     },
   ],
