@@ -75,7 +75,7 @@ You can interact with the Enjin Platform and initiate blockchain requests in sev
     -   Using the [**official Enjin SDKs**](/02-guides/01-platform/04-software-development-kit/04-software-development-kit.md):
         -   [C# SDK](https://github.com/enjin/platform-csharp-sdk)
         -   [C++ SDK](https://github.com/enjin/platform-cpp-sdk)
-    - **Other Languages:** The [Guides section](/category/integration-guides) provides code snippets for GraphQL, cURL, JavaScript, Node.JS, and Python for most operations.
+    - **Other Languages:** The guides in the [Build section](/05-enjin-platform/05-enjin-platform.md) provide code snippets for GraphQL, cURL, JavaScript, Node.JS, and Python for most operations.
     - **AI Assistant:** Utilize the [Enjin Platform AI assistant](https://chatgpt.com/g/g-678f70643d2c8191a78baff699e46e5f-enjin-platform-ai) to help construct API calls.
 :::
 
