@@ -5,22 +5,20 @@ description: "nft-io-marketplace"
 ---
 ## What is NFT.io?
 
-[NFT.io](http://nft.io/) is the latest innovation from the Enjin team, a global NFT Marketplace fully integrated with the Enjin Blockchain. As the next-generation NFT blockchain, Enjin provides a robust and secure foundation for [NFT.io](http://nft.io/), offering a smart, user-friendly, and ad-free platform for all NFT enthusiasts.
+[NFT.io](https://nft.io/) is the NFT marketplace for Enjin Blockchain. Collections and tokens on Enjin Matrixchain appear on NFT.io with the name, description and media from their metadata.
 
-![](/img/components/7.png)
+On NFT.io, users can:
 
-At [NFT.io](http://nft.io/), you can easily explore digital art, crypto-collectibles, and other NFTs through a simple and accessible marketplace. Whether you're listing your favorite NFTs, bidding on special edition assets, or creating your own collections, NFT.io offers a seamless experience. Our vision is to empower you to discover, showcase, and trade NFTs in a way that reflects your unique passions and interests. So join us on [NFT.io](https://nft.io/) and experience the future of NFT marketplaces today.
+- Browse collections and tokens.
+- List NFTs at a fixed price or by auction, and make offers.
+- Create and manage [Enjin Beams](/06-enjin-products/05-beam.md) from the Beam Dashboard.
+- Manage their stake and nomination pools.
 
-## Key Benefits & Features
+Users connect with their Enjin Wallet.
 
-- **Connect using your very own wallet:** The platform is seamlessly integrated with the Enjin Wallet.
-  No Ads: Enjoy an ad-free experience on NFT.io. You can explore the platform without any interruption from pesky promotions, dangerous scams, or annoying ads.
-- **Beginner Friendly:** NFT.io has been revamped from scratch, boasting a user-friendly interface that caters to people from diverse backgrounds and skill levels. Whether you're an experienced NFT trader or a beginner, NFT.io offers simplicity and ease of use for all.
-- **Made for all NFTs:** NFT.io is designed to support all types of NFTs. Whether you're an art collector, a music enthusiast, a fan of crypto collectibles, or simply browsing, we cater to all NFT categories.
-- **Responsive Design:** NFT.io has a responsive design that's optimized for mobile support, enabling you to access the NFT marketplace even when you're on the go. The user interface is designed to adjust automatically to fit the screen size of your device, from widescreen 4k resolution desktop monitors to smartphones and tablets of all sizes.
-- **Instant listings and purchases:** Instantly list and purchase NFTs with just a few clicks. Transactions are completed within milliseconds, allowing for a smooth and efficient experience.
-- **Auctions and Bidding:** You can easily set up auctions for your favorite NFTs or collectibles and place your bids.
-- **Create Enjin Beams:** Leverage the power of Enjin's QR distribution system to create Enjin Beams.
-- **Credit card/Fiat payment support:** The NFT.io marketplace offers a seamless integration of credit card and fiat payment methods, making it easy to purchase beam credits on the platform.
-- **Full GIF/MP4/GLB File Support:** The NFT.io marketplace fully supports both GIF and MP4 files, allowing you to flawlessly showcase your 3D NFTs.
-- **Receive Instant Notifications:** Get immediate notifications and email updates whenever your assets are listed, sold, or receive a bid, so you can stay on top of all your transactions
+## NFT.io for Developers
+
+- **Metadata:** NFT.io reads the metadata of your collections and tokens. Follow the [Metadata Standard](/02-guides/01-platform/03-advanced-mechanics/02-metadata-standard/02-metadata-standard.md) so your items display correctly.
+- **Listings:** NFT.io uses the on-chain [Marketplace Pallet](/04-enjin-blockchain/03-enjin-matrixchain/03-marketplace-pallet.md). You can create the same kinds of listing from your own application with the [Marketplace mutations](/03-api-reference/02-mutations/06-marketplace-mutations.md).
+- **Royalties:** Royalties are set on the collection and enforced by the protocol on every sale. See [Creating Collections](/02-guides/01-platform/01-managing-tokens/01-creating-collections.md).
+- **Hiding items:** A token or collection can be hidden from public lists and search results until you are ready to show it. See [Hiding a Token or Collection](/02-guides/01-platform/03-advanced-mechanics/02-metadata-standard/02-metadata-example.md#hiding-a-token-or-collection).
