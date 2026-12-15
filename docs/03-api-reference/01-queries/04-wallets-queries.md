@@ -21,7 +21,7 @@ The Enjin Platform exposes three complementary read surfaces for wallets:
 
 ## GetAccount
 
-Returns a single chain account. The response includes the ENJ `balance` (in the smallest unit — divide by 10<sup>18</sup> for ENJ) and a flat list of `tokens` the account holds.
+Returns a single chain account. The response includes the ENJ `balance` (in the smallest unit — divide by 10<sup>18</sup> for ENJ) and a flat list of `tokens` the account holds, each with the `balance` held and the `token` itself.
 
 <Tabs>
   <TabItem value="graphql" label="GraphQL">
@@ -37,14 +37,17 @@ query GetAccount {
     nonce
     balance
     tokens {
-      id
-      tokenId
-      isNonFungible
-      collection {
+      balance
+      token {
         id
-      }
-      metadata {
-        name
+        tokenId
+        isNonFungible
+        collection {
+          id
+        }
+        metadata {
+          name
+        }
       }
     }
   }
@@ -62,11 +65,14 @@ query GetAccount {
       "balance": "17500000000000000000",
       "tokens": [
         {
-          "id": "2967-107002853660685728525072975374659356720",
-          "tokenId": "107002853660685728525072975374659356720",
-          "isNonFungible": false,
-          "collection": { "id": "2967" },
-          "metadata": { "name": "Epochrome Sword" }
+          "balance": "1",
+          "token": {
+            "id": "2967-107002853660685728525072975374659356720",
+            "tokenId": "107002853660685728525072975374659356720",
+            "isNonFungible": false,
+            "collection": { "id": "2967" },
+            "metadata": { "name": "Epochrome Sword" }
+          }
         }
       ]
     }

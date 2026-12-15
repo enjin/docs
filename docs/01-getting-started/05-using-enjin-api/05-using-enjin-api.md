@@ -4,6 +4,8 @@ slug: "../using-the-enjin-api"
 description: "Explore the Enjin API and learn how to easily interact with the Enjin blockchain, mint tokens, and manage digital assets programmatically."
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import GlossaryTerm from '@site/src/components/GlossaryTerm';
 
 ## Introduction to the Enjin API
@@ -102,6 +104,309 @@ curl --location --request POST 'https://platform.enjin.io/graphql' \
 -H 'Authorization: Bearer <YOUR_API_TOKEN>' \
 -d '{"query":"query { GetAccount(network: CANARY, chain: MATRIX, address: \"efQh8FzLm6oH3dmTU3HWqGrtm6Xcuu1WG33N2Ka9fzo5MFFAr\") { balance } }"}'
 ```
+
+## Creating a Transaction {#creating-a-transaction}
+
+Every on-chain action runs through a single `CreateTransaction` mutation. The specific action is selected by which field is set on the `transaction` argument — here, `createCollection`.
+
+This example creates a collection. The collection's ID can be read from the transaction's events once the transaction is finalized.
+
+:::tip Test your requests in the GraphiQL Playground
+[Open the Enjin Platform GraphiQL Playground](https://platform.enjin.io/graphiql)
+:::
+
+<Tabs>
+  <TabItem value="graphql" label="GraphQL">
+```graphql
+mutation CreateCollection {
+  CreateTransaction(
+    network: CANARY  # or ENJIN for mainnet
+    chain: MATRIX
+    transaction: {
+      createCollection: {
+        forceCollapsingSupply: false # Set to true to enforce collapsing supply mint policy
+      }
+    }
+  ) {
+    uuid
+    action
+    state
+  }
+}
+```
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+```bash
+curl --location 'https://platform.enjin.io/graphql' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Bearer <YOUR_API_TOKEN>' \
+-d '{"query":"mutation { CreateTransaction(network: CANARY, chain: MATRIX, transaction: { createCollection: { forceCollapsingSupply: false } }) { uuid action state } }"}'
+```
+  </TabItem>
+  <TabItem value="js" label="Javascript">
+```javascript
+fetch('https://platform.enjin.io/graphql', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer <YOUR_API_TOKEN>'
+  },
+  body: JSON.stringify({
+    query: `
+      mutation CreateCollection($forceCollapsingSupply: Boolean) {
+        CreateTransaction(
+          network: CANARY
+          chain: MATRIX
+          transaction: {
+            createCollection: { forceCollapsingSupply: $forceCollapsingSupply }
+          }
+        ) {
+          uuid
+          action
+          state
+        }
+      }
+    `,
+    variables: {
+      forceCollapsingSupply: false
+    }
+  }),
+})
+.then(response => response.json())
+.then(data => console.log(data));
+```
+  </TabItem>
+  <TabItem value="nodejs" label="Node.js">
+```javascript
+const axios = require('axios');
+
+axios.post('https://platform.enjin.io/graphql', {
+  query: `
+    mutation CreateCollection($forceCollapsingSupply: Boolean) {
+      CreateTransaction(
+        network: CANARY
+        chain: MATRIX
+        transaction: {
+          createCollection: { forceCollapsingSupply: $forceCollapsingSupply }
+        }
+      ) {
+        uuid
+        action
+        state
+      }
+    }
+  `,
+  variables: {
+    forceCollapsingSupply: false
+  }
+}, {
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer <YOUR_API_TOKEN>'
+  }
+})
+.then(response => console.log(response.data))
+.catch(error => console.error(error));
+```
+  </TabItem>
+  <TabItem value="python" label="Python">
+```python
+import requests
+
+query = '''
+mutation CreateCollection($forceCollapsingSupply: Boolean) {
+  CreateTransaction(
+    network: CANARY
+    chain: MATRIX
+    transaction: {
+      createCollection: { forceCollapsingSupply: $forceCollapsingSupply }
+    }
+  ) {
+    uuid
+    action
+    state
+  }
+}
+'''
+
+variables = {'forceCollapsingSupply': False}
+
+response = requests.post(
+    'https://platform.enjin.io/graphql',
+    json={'query': query, 'variables': variables},
+    headers={
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer <YOUR_API_TOKEN>'
+    }
+)
+print(response.json())
+```
+  </TabItem>
+</Tabs>
+
+The response includes a `uuid` you can use to query the transaction's status as it moves through the daemon-signing → broadcast → finalization lifecycle.
+
+The [Wallet Daemon](/01-getting-started/06-using-wallet-daemon.md) signs and broadcasts the transaction automatically. Its state moves from `PENDING` to `BROADCAST` to `FINALIZED`.
+
+## Checking a Transaction {#checking-a-transaction}
+
+To receive transaction information programmatically, use the `GetTransaction` query. Pass the `uuid` returned by `CreateTransaction` and request whichever fields you need — `state`, `action`, the `extrinsic` object (hash, on-chain outcome, emitted events), and so on.
+
+**Query:**
+
+<Tabs>
+  <TabItem value="graphql" label="GraphQL">
+```graphql
+query GetTransactionStatus($uuid: String!) {
+  GetTransaction(
+    network: CANARY
+    chain: MATRIX
+    uuid: $uuid
+  ) {
+    uuid
+    action
+    state
+    extrinsic {
+      hash
+    }
+    createdAt
+    updatedAt
+  }
+}
+```
+
+**Variables:**
+
+```json
+{
+  "uuid": "12f22f91-82df-4b60-a90c-bf72b508a17c"
+}
+```
+  </TabItem>
+  <TabItem value="curl" label="cURL">
+```bash
+curl --location 'https://platform.enjin.io/graphql' \
+-H 'Content-Type: application/json' \
+-H 'Authorization: Bearer <YOUR_API_TOKEN>' \
+-d '{"query":"query { GetTransaction(network: CANARY, chain: MATRIX, uuid: \"12f22f91-82df-4b60-a90c-bf72b508a17c\") { uuid action state extrinsic { hash } } }"}'
+```
+  </TabItem>
+  <TabItem value="js" label="Javascript">
+```javascript
+fetch('https://platform.enjin.io/graphql', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer <YOUR_API_TOKEN>'
+  },
+  body: JSON.stringify({
+    query: `
+      query GetTransactionStatus($uuid: String!) {
+        GetTransaction(network: CANARY, chain: MATRIX, uuid: $uuid) {
+          uuid
+          action
+          state
+          extrinsic {
+            hash
+          }
+        }
+      }
+    `,
+    variables: { uuid: '12f22f91-82df-4b60-a90c-bf72b508a17c' }
+  }),
+})
+.then(response => response.json())
+.then(data => console.log(data));
+```
+  </TabItem>
+  <TabItem value="nodejs" label="Node.js">
+```javascript
+const axios = require('axios');
+
+axios.post('https://platform.enjin.io/graphql', {
+  query: `
+    query GetTransactionStatus($uuid: String!) {
+      GetTransaction(network: CANARY, chain: MATRIX, uuid: $uuid) {
+        uuid
+        action
+        state
+        extrinsic {
+          hash
+        }
+      }
+    }
+  `,
+  variables: { uuid: '12f22f91-82df-4b60-a90c-bf72b508a17c' }
+}, {
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer <YOUR_API_TOKEN>'
+  }
+})
+.then(response => console.log(response.data))
+.catch(error => console.error(error));
+```
+  </TabItem>
+  <TabItem value="python" label="Python">
+```python
+import requests
+
+query = '''
+query GetTransactionStatus($uuid: String!) {
+  GetTransaction(network: CANARY, chain: MATRIX, uuid: $uuid) {
+    uuid
+    action
+    state
+    extrinsic {
+      hash
+    }
+  }
+}
+'''
+
+variables = {'uuid': '12f22f91-82df-4b60-a90c-bf72b508a17c'}
+
+response = requests.post(
+    'https://platform.enjin.io/graphql',
+    json={'query': query, 'variables': variables},
+    headers={
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer <YOUR_API_TOKEN>'
+    }
+)
+print(response.json())
+```
+  </TabItem>
+</Tabs>
+
+**Response:**
+
+```json
+{
+  "data": {
+    "GetTransaction": {
+      "uuid": "12f22f91-82df-4b60-a90c-bf72b508a17c",
+      "action": "MultiTokens.create_collection",
+      "state": "FINALIZED",
+      "extrinsic": {
+        "hash": "0xd43b83...014b1365"
+      },
+      "createdAt": "2026-05-07T16:36:33Z",
+      "updatedAt": "2026-05-07T16:36:51Z"
+    }
+  }
+}
+```
+
+A `state` of `FINALIZED` means the transaction has been included in a finalized block. To list multiple transactions instead of fetching one by UUID, use the cursor-paginated `GetTransactions` query — see [Pagination](/01-getting-started/05-using-enjin-api/01-how-to-use-graphql.md#pagination) for the response shape.
+
+You can also receive real-time, push-based notifications over WebSocket instead of polling — see [WebSocket Events](/03-api-reference/03-websocket-events.md).
+
+For on-chain notifications such as transfers, [Event Inbox](/05-enjin-platform/03-working-with-events.md#event-inbox) lets you poll when convenient or recover notifications missed during a WebSocket outage. Process and acknowledge pending deliveries within the 14-day retention window.
+
+:::info Note
+For the full list of platform states, check the [Enjin API → Important Arguments](/03-api-reference/04-important-arguments.md#state) page.
+:::
 
 ## API Reference
 

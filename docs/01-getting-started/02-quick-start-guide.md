@@ -122,7 +122,14 @@ Once this association (or "link") is established, you can:
 
 ### Implementation
 
-A native wallet linking flow is currently in development. Once it ships, this section will document the end-to-end implementation. In the meantime, you can have users share their wallet address directly (for example, by pasting it into a form) and use that address in the steps below.
+Wallet linking is built into the Enjin Platform:
+
+1. Create a linking code with the `CreateLinkingCode` mutation.
+2. Show the returned QR code to the user. They scan it with the Enjin Wallet app and approve the connection.
+3. Read the linked wallet with the `GetLinkedWallet` query and store it against the user's record in your database.
+
+See [Linking a User's Wallet](/02-guides/01-platform/02-managing-users/01-sending-wallet-requests.md#linking-a-users-wallet) for the full flow with code examples.
+
 ## 5. Send a Token to a User
 
 ### Why Send Tokens?
@@ -191,24 +198,23 @@ query FetchingWalletTokens {
     address
     balance
     tokens {
-      tokenId
-      collection {
-        id
-      }
-      attributes {
-        key
-        value
+      balance
+      token {
+        tokenId
+        collection {
+          id
+        }
+        attributes {
+          key
+          value
+        }
       }
     }
   }
 }
 ```
 
-`balance` is the address's total ENJ balance in base units — divide by 10^18 for ENJ. `tokens` lists every token the wallet currently holds across all collections.
-
-:::info Per-token amount support is being added
-`GetAccount` currently tells you *which* tokens a wallet holds (and each token's metadata), but not *how many* units of each. Per-holder balance support is in development — this query will include amount information once it ships.
-:::
+The top-level `balance` is the address's total ENJ balance in base units. Divide it by 10^18 for ENJ. `tokens` lists every token the wallet currently holds across all collections. Each entry carries the `balance` the wallet holds of that token and the `token` itself.
 
 :::tip Learn more about reading user wallet balances
 Check the full in-depth guide: [Reading User Wallet Balances](/02-guides/01-platform/02-managing-users/02-reading-user-wallets.md).
