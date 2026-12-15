@@ -44,6 +44,10 @@ Most games onboard players with [managed wallets](/02-guides/01-platform/02-mana
 
 Then you fund the tank with ENJ. The rest of this section walks through it.
 
+:::warning Keep your Wallet Daemon on the latest version
+Your Wallet Daemon signs each dispatch that this Require Signature rule checks. Run the [latest Wallet Daemon release](https://github.com/enjin/wallet-daemon/releases). Older versions can stop signing correctly after an Enjin Matrixchain upgrade, and dispatches through the tank then fail.
+:::
+
 ### 1. Create the tank {#create-tank}
 
 Fuel tanks are created on-chain, so you create one by dispatching the `createFuelTank` action through `CreateTransaction`. The call below builds the tank described above: user account management on (with the tank reserving the account-creation deposit), coverage policy **Fees and Deposit**, and one rule set with **Require account** enabled and a single **Require Signature** rule pointing at your Wallet Daemon address.

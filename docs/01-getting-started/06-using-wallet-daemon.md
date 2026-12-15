@@ -39,6 +39,10 @@ The same security principles apply to every path:
 - Do not rotate `KEY_PASS` for an existing `wallet.seed` (changing `KEY_PASS` not currently supported).
 - Do not expose inbound network access to the daemon host.
 
+:::warning Run the latest version
+Always run the [latest Wallet Daemon release](https://github.com/enjin/wallet-daemon/releases). Older versions can stop signing correctly after an Enjin Matrixchain upgrade. Transactions dispatched through a fuel tank with a [Require Signature](/02-guides/01-platform/02-managing-users/04-using-fuel-tanks.md#recommended-setup) rule then fail.
+:::
+
 ## Required Values
 
 | Value | Description |
@@ -87,7 +91,7 @@ docker run --name enjin-wallet-daemon \
   --env KEY_PASS=your-unique-key-password \
   --env PLATFORM_KEY=your-platform-api-token \
   --volume "$PWD:/wallet" \
-  enjin/wallet-daemon:v3.0.6
+  enjin/wallet-daemon:latest
 ```
 
 Follow logs:
@@ -99,7 +103,7 @@ docker logs -f enjin-wallet-daemon
 Update the container:
 
 ```bash
-docker pull enjin/wallet-daemon:v3.0.6
+docker pull enjin/wallet-daemon:latest
 docker stop enjin-wallet-daemon
 docker rm enjin-wallet-daemon
 ```
@@ -116,7 +120,7 @@ The task runs in public subnets with a public IP so it can resolve and call the 
 
 [Launch the AWS CloudFormation stack](https://enj.in/wallet-daemon-aws-cf)
 
-The quick link pre-fills the Docker image but does not pre-fill the API token. Enter your Enjin Platform API token in the CloudFormation console.
+The quick link does not pre-fill the API token. Enter your Enjin Platform API token in the CloudFormation console, and set the Wallet daemon image to `enjin/wallet-daemon:latest`.
 
 ### Deploy with the AWS CLI
 
@@ -130,7 +134,7 @@ aws cloudformation create-stack \
   --capabilities CAPABILITY_IAM \
   --parameters \
     ParameterKey=PlatformApiToken,ParameterValue="$PLATFORM_TOKEN" \
-    ParameterKey=WalletDaemonImage,ParameterValue=enjin/wallet-daemon:v3.0.6
+    ParameterKey=WalletDaemonImage,ParameterValue=enjin/wallet-daemon:latest
 
 unset PLATFORM_TOKEN
 ```
@@ -194,7 +198,15 @@ If you need to migrate to a wallet app, the daemon can print the decrypted seed.
 
 ## Updating
 
-- **AWS** - update the `WalletDaemonImage` parameter to a new versioned image tag.
-- **Binary** - download a newer release from [https://enj.in/daemon](https://enj.in/daemon), replace the binary, and keep the same `.env` and `wallet.seed` file.
-- **Docker** - pull a newer versioned image tag and restart the container with the same volume and `KEY_PASS`.
+- **AWS** - make sure the `WalletDaemonImage` parameter is `enjin/wallet-daemon:latest`, then force a new deployment so the service pulls the latest image:
+
+  ```bash
+  aws ecs update-service \
+    --cluster EnjinWalletDaemon-cluster \
+    --service EnjinWalletDaemon-service \
+    --force-new-deployment
+  ```
+
+- **Binary** - download the latest release from [https://enj.in/daemon](https://enj.in/daemon), replace the binary, and keep the same `.env` and `wallet.seed` file.
+- **Docker** - pull `enjin/wallet-daemon:latest` and restart the container with the same volume and `KEY_PASS`.
 - **Self-compiled** - pull the latest repository changes, rebuild with `cargo build --release`, and restart the daemon.
