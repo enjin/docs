@@ -62,4 +62,4 @@ Enjin Blockchain has a mainnet and a public <GlossaryTerm id="testnet" /> called
 ## Building on Enjin Blockchain {#building}
 
 - **Through the Enjin Platform:** The [Enjin Platform](/05-enjin-platform/05-enjin-platform.md) is a hosted GraphQL API that builds, signs and tracks transactions for you. Most games and apps start here. See the [Quick Start Guide](/01-getting-started/02-quick-start-guide.md).
-- **Directly:** Run your own node and talk to the network over RPC. See [Enjin Blockchain Nodes](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/01-enjin-blockchain-nodes.md) and [Running the Enjin Indexer](/02-guides/02-blockchain/03-running-enjin-indexer.md).
+- **Directly:** Run your own node and talk to the network over RPC. See [Enjin Blockchain Nodes](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/01-enjin-blockchain-nodes.md).
