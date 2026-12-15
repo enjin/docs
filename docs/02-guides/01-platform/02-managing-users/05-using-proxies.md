@@ -13,7 +13,7 @@ Dispatching a transaction through a proxy takes a single optional argument: add 
 This is different from a [managed wallet](/02-guides/01-platform/02-managing-users/03-using-managed-wallets.md), where you hold the keys outright. With a proxy, the owner keeps its own keys and delegates only the powers you need.
 
 :::info What you'll need
-- An [Enjin Platform Account](/01-getting-started/04-using-the-enjin-platform.md).
+- An [Enjin Platform Account](/01-getting-started/02-quick-start-guide.md).
 - Two accounts: an **owner** account (the one whose actions you want to perform) and a **delegate** account that acts on its behalf (your [Wallet Daemon](/01-getting-started/06-using-wallet-daemon.md)).
 - Some ENJ on the owner account to cover the proxy deposit. You can get cENJ (Canary ENJ) for testing from the [built-in Canary faucet](/01-getting-started/04-using-the-enjin-platform.md#canary-faucet) in the Platform UI.
 - A way to submit <GlossaryTerm id="extrinsic" />s on Enjin Matrixchain — the [Enjin Blockchain Console](https://console.enjin.io/) is used below — to register the proxy.

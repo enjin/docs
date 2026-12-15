@@ -15,7 +15,7 @@ Common uses:
 - **Analyze distribution:** See how a token's supply is spread across wallets.
 
 :::info What you'll need:
-- An [Enjin Platform Account](/01-getting-started/04-using-the-enjin-platform.md) and an API token.
+- An [Enjin Platform Account](/01-getting-started/02-quick-start-guide.md) and an API token.
 :::
 
 ## Fetching the holders of a token

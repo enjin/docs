@@ -14,7 +14,7 @@ This is especially important in gaming and app development as it enables you to 
 For example, if a user has a particular token in their wallet, they might gain access to exclusive in-game items or features within an app, enhancing the user experience and adding value to the tokens.
 
 :::info What you'll need:
-- An [Enjin Platform Account](/01-getting-started/04-using-the-enjin-platform.md).
+- An [Enjin Platform Account](/01-getting-started/02-quick-start-guide.md).
 :::
 
 :::tip Best Practices
@@ -230,7 +230,7 @@ The API returns the `balance` field in the **base unit** (u128), meaning it appe
 
 ### Fetching the tokens a wallet holds
 
-Include the `tokens` field in the `GetAccount` response to list every token the wallet currently holds. Each token also carries its parent `collection`, so this single query tells you which collections the wallet holds items in as well.
+Include the `tokens` field in the `GetAccount` response to list every token the wallet currently holds. Each entry carries the `balance` the wallet holds and the `token` itself. Each token also carries its parent `collection`, so this single query tells you which collections the wallet holds items in as well.
 
 **Query:**
 
@@ -240,14 +240,17 @@ Include the `tokens` field in the `GetAccount` response to list every token the 
 query FetchWalletTokens{
   GetAccount(network: ENJIN, chain: MATRIX, address: "efQh8FzLm6oH3dmTU3HWqGrtm6Xcuu1WG33N2Ka9fzo5MFFAr"){ #Specify the network, chain, and account address
     tokens{
-      id
-      tokenId
-      collection{
+      balance
+      token{
         id
-      }
-      attributes{
-        key
-        value
+        tokenId
+        collection{
+          id
+        }
+        attributes{
+          key
+          value
+        }
       }
     }
   }
@@ -259,7 +262,7 @@ query FetchWalletTokens{
 curl --location 'https://platform.enjin.io/graphql' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Bearer enjin_api_key' \
--d '{"query":"query FetchWalletTokens($address: String!) {\r\n  GetAccount(network: ENJIN, chain: MATRIX, address: $address) {\r\n    tokens {\r\n      id\r\n      tokenId\r\n      collection {\r\n        id\r\n      }\r\n      attributes {\r\n        key\r\n        value\r\n      }\r\n    }\r\n  }\r\n}","variables":{"address":"efQh8FzLm6oH3dmTU3HWqGrtm6Xcuu1WG33N2Ka9fzo5MFFAr"}}'
+-d '{"query":"query FetchWalletTokens($address: String!) {\r\n  GetAccount(network: ENJIN, chain: MATRIX, address: $address) {\r\n    tokens {\r\n      balance\r\n      token {\r\n        id\r\n        tokenId\r\n        collection {\r\n          id\r\n        }\r\n        attributes {\r\n          key\r\n          value\r\n        }\r\n      }\r\n    }\r\n  }\r\n}","variables":{"address":"efQh8FzLm6oH3dmTU3HWqGrtm6Xcuu1WG33N2Ka9fzo5MFFAr"}}'
 ```
   </TabItem>
   <TabItem value="csharp-sdk" label="c# SDK">
@@ -387,14 +390,17 @@ fetch('https://platform.enjin.io/graphql', {
       query FetchWalletTokens($address: String!) {
         GetAccount(network: ENJIN, chain: MATRIX, address: $address) {
           tokens{
-            id
-            tokenId
-            collection{
+            balance
+            token{
               id
-            }
-            attributes{
-              key
-              value
+              tokenId
+              collection{
+                id
+              }
+              attributes{
+                key
+                value
+              }
             }
           }
         }
@@ -418,14 +424,17 @@ axios.post('https://platform.enjin.io/graphql', {
     query FetchWalletTokens($address: String!) {
       GetAccount(network: ENJIN, chain: MATRIX, address: $address) {
         tokens{
-          id
-          tokenId
-          collection{
+          balance
+          token{
             id
-          }
-          attributes{
-            key
-            value
+            tokenId
+            collection{
+              id
+            }
+            attributes{
+              key
+              value
+            }
           }
         }
       }
@@ -449,14 +458,17 @@ query = '''
 query FetchWalletTokens($address: String!) {
   GetAccount(network: ENJIN, chain: MATRIX, address: $address) {
     tokens{
-      id
-      tokenId
-      collection{
+      balance
+      token{
         id
-      }
-      attributes{
-        key
-        value
+        tokenId
+        collection{
+          id
+        }
+        attributes{
+          key
+          value
+        }
       }
     }
   }
@@ -484,38 +496,47 @@ print(response.json())
     "GetAccount": {
       "tokens": [
         {
-          "id": "2100-23",
-          "tokenId": "23",
-          "collection": {
-            "id": "2100"
-          },
-          "attributes": [
-            {
-              "key": "uri",
-              "value": "https://etherscapegame.com/crypto/Detritus.json?ver=2"
-            }
-          ]
+          "balance": "1",
+          "token": {
+            "id": "2100-23",
+            "tokenId": "23",
+            "collection": {
+              "id": "2100"
+            },
+            "attributes": [
+              {
+                "key": "uri",
+                "value": "https://etherscapegame.com/crypto/Detritus.json?ver=2"
+              }
+            ]
+          }
         },
         {
-          "id": "4265-1",
-          "tokenId": "1",
-          "collection": {
-            "id": "4265"
-          },
-          "attributes": [
-            {
-              "key": "name",
-              "value": "test 1"
-            }
-          ]
+          "balance": "1",
+          "token": {
+            "id": "4265-1",
+            "tokenId": "1",
+            "collection": {
+              "id": "4265"
+            },
+            "attributes": [
+              {
+                "key": "name",
+                "value": "test 1"
+              }
+            ]
+          }
         },
         {
-          "id": "4001-3",
-          "tokenId": "3",
-          "collection": {
-            "id": "4001"
-          },
-          "attributes": []
+          "balance": "1",
+          "token": {
+            "id": "4001-3",
+            "tokenId": "3",
+            "collection": {
+              "id": "4001"
+            },
+            "attributes": []
+          }
         }
       ]
     }
