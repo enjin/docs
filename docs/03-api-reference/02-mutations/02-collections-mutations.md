@@ -83,7 +83,7 @@ mutation MutateCollection {
     chain: MATRIX
     transaction: {
       mutateCollection: {
-        collectionId: 10943
+        id: 10943
         royalties: [
           { address: "efNewBeneficiaryAddress", percentage: 7.5 }
         ]
@@ -199,7 +199,7 @@ mutation FreezeCollection {
     network: ENJIN
     chain: MATRIX
     transaction: {
-      freezeCollection: { collectionId: 10943 }
+      freezeCollection: { id: 10943 }
     }
   ) {
     uuid
@@ -216,7 +216,7 @@ mutation ThawCollection {
     network: ENJIN
     chain: MATRIX
     transaction: {
-      thawCollection: { collectionId: 10943 }
+      thawCollection: { id: 10943 }
     }
   ) {
     uuid
@@ -243,7 +243,7 @@ mutation SetCollectionAttribute {
     chain: MATRIX
     transaction: {
       setCollectionAttribute: {
-        collectionId: 4741
+        id: 4741
         key: "test"
         value: "Hello"
       }

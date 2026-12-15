@@ -68,10 +68,8 @@ mutation MintToken {
       mintToken: {
         recipient: "efRC9jw5LeZFqmaWBBDxZRTyaLP9dLAqixy32tSnqW9wCsb6y"
         collectionId: 7154
-        params: {
-          tokenId: 6533
-          amount: 1
-        }
+        tokenId: 6533
+        amount: 1
       }
     }
   ) {
@@ -441,10 +439,8 @@ mutation MintToken {
       mintToken: {
         recipient: "efRC9jw5LeZFqmaWBBDxZRTyaLP9dLAqixy32tSnqW9wCsb6y"
         collectionId: 7154
-        params: {
-          tokenId: 6533
-          amount: 1
-        }
+        tokenId: 6533
+        amount: 1
       }
     }
   ) {
@@ -470,7 +466,7 @@ mutation MintToken {
   </TabItem>
 </Tabs>
 
-The `CreateTransaction` mutation creates a new on-chain transaction. The `transaction` argument carries the specific action — here, `mintToken` — along with its parameters (`recipient`, `collectionId`, `params`).
+The `CreateTransaction` mutation creates a new on-chain transaction. The `transaction` argument carries the specific action — here, `mintToken` — along with its parameters (`recipient`, `collectionId`, `tokenId`, `amount`).
 
 The `uuid`, `action`, and `state` fields indicate the data we want to receive in the response.
 
@@ -539,14 +535,16 @@ mutation BatchMint {
         mintToken: {
           recipient: "efRC9jw5LeZFqmaWBBDxZRTyaLP9dLAqixy32tSnqW9wCsb6y"
           collectionId: 7154
-          params: { tokenId: 6533, amount: 1 }
+          tokenId: 6533
+          amount: 1
         }
       }
       {
         mintToken: {
           recipient: "efAnotherRecipientAddressHereXxxxxxxxxxxxxxxxxxxxxx"
           collectionId: 7155
-          params: { tokenId: 6534, amount: 2 }
+          tokenId: 6534
+          amount: 2
         }
       }
     ]
@@ -588,7 +586,8 @@ mutation {
       mintToken: {
         recipient: "efRC9jw5LeZFqmaWBBDxZRTyaLP9dLAqixy32tSnqW9wCsb6y"
         collectionId: 7154
-        params: { tokenId: 6533, amount: 1 }
+        tokenId: 6533
+        amount: 1
       }
     }
   ) {
@@ -601,7 +600,8 @@ mutation {
       mintToken: {
         recipient: "efAnotherRecipientAddressHereXxxxxxxxxxxxxxxxxxxxxx"
         collectionId: 7155
-        params: { tokenId: 6534, amount: 2 }
+        tokenId: 6534
+        amount: 2
       }
     }
   ) {

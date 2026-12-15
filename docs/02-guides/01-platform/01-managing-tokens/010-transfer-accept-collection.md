@@ -34,7 +34,7 @@ mutation SendTransferOwnershipRequest {
     chain: MATRIX
     transaction: {
       mutateCollection: {
-        collectionId: 36105
+        id: 36105
         owner: "cxLU94nRz1en6gHnXnYPyTdtcZZ9dqBasexvexjArj4V1Qr8f"
       }
     }
@@ -51,7 +51,7 @@ mutation SendTransferOwnershipRequest {
 curl --location 'https://platform.enjin.io/graphql' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Bearer YOUR_API_TOKEN' \
--d '{"query":"mutation SendTransferOwnershipRequest($collectionId: BigInt!, $newOwner: String!) {\r\n  CreateTransaction(\r\n    network: ENJIN\r\n    chain: MATRIX\r\n    transaction: { mutateCollection: { collectionId: $collectionId, owner: $newOwner } }\r\n  ) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"collectionId":36105,"newOwner":"cxLU94nRz1en6gHnXnYPyTdtcZZ9dqBasexvexjArj4V1Qr8f"}}'
+-d '{"query":"mutation SendTransferOwnershipRequest($collectionId: BigInt!, $newOwner: String!) {\r\n  CreateTransaction(\r\n    network: ENJIN\r\n    chain: MATRIX\r\n    transaction: { mutateCollection: { id: $collectionId, owner: $newOwner } }\r\n  ) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"collectionId":36105,"newOwner":"cxLU94nRz1en6gHnXnYPyTdtcZZ9dqBasexvexjArj4V1Qr8f"}}'
 ```
   </TabItem>
   <TabItem value="csharp-sdk" label="c# SDK">
@@ -75,7 +75,7 @@ var mutation = new MutationQueryBuilder()
         {
             MutateCollection = new MutateCollectionInput
             {
-                CollectionId = 36105,
+                Id = 36105,
                 Owner = "cxLU94nRz1en6gHnXnYPyTdtcZZ9dqBasexvexjArj4V1Qr8f", // the new owner
             },
         });
@@ -102,7 +102,7 @@ fetch('https://platform.enjin.io/graphql', {
           chain: MATRIX
           transaction: {
             mutateCollection: {
-              collectionId: $collectionId
+              id: $collectionId
               owner: $newOwner
             }
           }
@@ -135,7 +135,7 @@ axios.post('https://platform.enjin.io/graphql', {
         chain: MATRIX
         transaction: {
           mutateCollection: {
-            collectionId: $collectionId
+            id: $collectionId
             owner: $newOwner
           }
         }
@@ -168,7 +168,7 @@ mutation SendTransferOwnershipRequest($collectionId: BigInt!, $newOwner: String!
     chain: MATRIX
     transaction: {
       mutateCollection: {
-        collectionId: $collectionId
+        id: $collectionId
         owner: $newOwner
       }
     }

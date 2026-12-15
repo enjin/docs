@@ -971,7 +971,7 @@ Covers **all** transactions, but only for a fixed list of accounts, and caps how
 <Tabs>
   <TabItem value="graphql" label="GraphQL">
 ```graphql
-mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: BigInt!, $resetPeriod: Int!) {
+mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: ENJ!, $resetPeriod: BigInt!) {
   CreateTransaction(
     network: $network
     chain: $chain
@@ -1005,7 +1005,7 @@ Variables:
   "chain": "MATRIX",
   "name": "Whitelisted Accounts With Budget",
   "account": "cxKy7aqhQTtoJYUjpebxFK2ooKhcvQ2FQj3FePrXhDhd9nLfu",
-  "budgetAmount": 5000000000000000000,
+  "budgetAmount": "5",
   "resetPeriod": 432000
 }
 ```
@@ -1015,7 +1015,7 @@ Variables:
 curl --location 'https://platform.beta.enjin.io/graphql' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Bearer enjin_api_key' \
--d '{"query":"mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: BigInt!, $resetPeriod: Int!) {\r\n  CreateTransaction(network: $network, chain: $chain, transaction: { createFuelTank: { name: $name, coveragePolicy: FEES, accountRules: { whitelistedCallers: [$account] }, ruleSets: [{ id: 0, requireAccount: true, rules: [{ userFuelBudget: { amount: $budgetAmount, resetPeriod: $resetPeriod } }] }] } }) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"network":"CANARY","chain":"MATRIX","name":"Whitelisted Accounts With Budget","account":"cxKy7aqhQTtoJYUjpebxFK2ooKhcvQ2FQj3FePrXhDhd9nLfu","budgetAmount":5000000000000000000,"resetPeriod":432000}}'
+-d '{"query":"mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: ENJ!, $resetPeriod: BigInt!) {\r\n  CreateTransaction(network: $network, chain: $chain, transaction: { createFuelTank: { name: $name, coveragePolicy: FEES, accountRules: { whitelistedCallers: [$account] }, ruleSets: [{ id: 0, requireAccount: true, rules: [{ userFuelBudget: { amount: $budgetAmount, resetPeriod: $resetPeriod } }] }] } }) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"network":"CANARY","chain":"MATRIX","name":"Whitelisted Accounts With Budget","account":"cxKy7aqhQTtoJYUjpebxFK2ooKhcvQ2FQj3FePrXhDhd9nLfu","budgetAmount":"5","resetPeriod":432000}}'
 ```
   </TabItem>
   <TabItem value="csharp-sdk" label="c# SDK">
@@ -1051,7 +1051,7 @@ var mutation = new MutationQueryBuilder()
                         {
                             new DispatchRuleInput
                             {
-                                UserFuelBudget = new FuelBudgetRuleInput { Amount = 5000000000000000000, ResetPeriod = 432000 },
+                                UserFuelBudget = new FuelBudgetRuleInput { Amount = "5", ResetPeriod = 432000 },
                             },
                         },
                     },
@@ -1070,7 +1070,7 @@ fetch('https://platform.beta.enjin.io/graphql', {
   headers: {'Content-Type': 'application/json','Authorization': 'Your_Platform_Token_Here'},
   body: JSON.stringify({
     query: `
-      mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: BigInt!, $resetPeriod: Int!) {
+      mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: ENJ!, $resetPeriod: BigInt!) {
         CreateTransaction(
           network: $network
           chain: $chain
@@ -1096,7 +1096,7 @@ fetch('https://platform.beta.enjin.io/graphql', {
       chain: "MATRIX",
       name: "Whitelisted Accounts With Budget",
       account: "cxKy7aqhQTtoJYUjpebxFK2ooKhcvQ2FQj3FePrXhDhd9nLfu",
-      budgetAmount: 5000000000000000000,
+      budgetAmount: "5",
       resetPeriod: 432000
     }
   }),
@@ -1111,7 +1111,7 @@ const axios = require('axios');
 
 axios.post('https://platform.beta.enjin.io/graphql', {
   query: `
-    mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: BigInt!, $resetPeriod: Int!) {
+    mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: ENJ!, $resetPeriod: BigInt!) {
       CreateTransaction(
         network: $network
         chain: $chain
@@ -1137,7 +1137,7 @@ axios.post('https://platform.beta.enjin.io/graphql', {
     chain: "MATRIX",
     name: "Whitelisted Accounts With Budget",
     account: "cxKy7aqhQTtoJYUjpebxFK2ooKhcvQ2FQj3FePrXhDhd9nLfu",
-    budgetAmount: 5000000000000000000,
+    budgetAmount: "5",
     resetPeriod: 432000
   }
 }, {
@@ -1152,7 +1152,7 @@ axios.post('https://platform.beta.enjin.io/graphql', {
 import requests
 
 query = '''
-mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: BigInt!, $resetPeriod: Int!) {
+mutation CreateWhitelistedBudgetTank($network: Network!, $chain: Chain!, $name: String!, $account: String!, $budgetAmount: ENJ!, $resetPeriod: BigInt!) {
   CreateTransaction(
     network: $network
     chain: $chain
@@ -1179,7 +1179,7 @@ variables = {
   'chain': 'MATRIX',
   'name': 'Whitelisted Accounts With Budget',
   'account': 'cxKy7aqhQTtoJYUjpebxFK2ooKhcvQ2FQj3FePrXhDhd9nLfu',
-  'budgetAmount': 5000000000000000000,
+  'budgetAmount': "5",
   'resetPeriod': 432000
 }
 
