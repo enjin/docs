@@ -1,5 +1,6 @@
 ---
 title: "API Reference"
+pagination_label: "API Reference"
 slug: "/api-reference"
 ---
 

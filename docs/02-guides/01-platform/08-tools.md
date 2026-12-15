@@ -1,6 +1,10 @@
-import GlossaryTerm from '@site/src/components/GlossaryTerm';
+---
+title: "Tools"
+slug: "/tools"
+description: "Links to the Enjin Platform, API playground, wallet, faucet, marketplace and block explorers for Canary and Enjin."
+---
 
-# Tools
+import GlossaryTerm from '@site/src/components/GlossaryTerm';
 
 The Enjin Platform is **chain-agnostic** — a single dashboard and API endpoint serve both networks. Use the **network selector** in the top-right corner of the platform UI to switch between **Canary** (testnet) and **Enjin** (mainnet).
 

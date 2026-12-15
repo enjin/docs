@@ -2,6 +2,9 @@
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+/** A page shown in the sidebar under a shorter label than its title. */
+const doc = (id, label) => ({type: 'doc', id, label});
+
 /**
  * One sidebar for the whole site, split into five sections. The navbar tabs
  * link to the first page of each section. Sections start closed, and the one
@@ -19,7 +22,7 @@ const sidebars = {
       label: 'Start Here',
       className: 'sidebar-section sidebar-section--start',
       items: [
-        'getting-started/introduction',
+        doc('getting-started/introduction', 'Introduction'),
         {
           type: 'category',
           label: 'Enjin Products',
@@ -38,7 +41,7 @@ const sidebars = {
       label: 'Build',
       className: 'sidebar-section sidebar-section--build',
       items: [
-        'enjin-platform/enjin-platform',
+        doc('enjin-platform/enjin-platform', 'Overview'),
         {
           type: 'category',
           label: 'Set Up',
@@ -77,8 +80,8 @@ const sidebars = {
           items: [
             'guides/platform/managing-tokens/transferring-tokens',
             'guides/platform/managing-tokens/freezing-thawing',
-            'guides/platform/managing-tokens/burning-destroying-tokens',
-            'guides/platform/managing-tokens/transfer-accept-collection',
+            doc('guides/platform/managing-tokens/burning-destroying-tokens', 'Melting & Destroying'),
+            doc('guides/platform/managing-tokens/transfer-accept-collection', 'Transfer Collection Ownership'),
             'guides/platform/managing-tokens/fetching-token-holders',
           ],
         },
@@ -87,7 +90,7 @@ const sidebars = {
           label: 'Connect Players',
           items: [
             'guides/platform/managing-users/sending-wallet-requests',
-            'guides/platform/managing-users/using-managed-wallets',
+            doc('guides/platform/managing-users/using-managed-wallets', 'Managed Wallets'),
             'guides/platform/managing-users/reading-user-wallets',
           ],
         },
@@ -95,8 +98,8 @@ const sidebars = {
           type: 'category',
           label: 'Fees & Permissions',
           items: [
-            'guides/platform/managing-users/using-fuel-tanks',
-            'guides/platform/managing-users/using-proxies',
+            doc('guides/platform/managing-users/using-fuel-tanks', 'Fuel Tanks'),
+            doc('guides/platform/managing-users/using-proxies', 'Proxies'),
           ],
         },
         {
@@ -123,7 +126,7 @@ const sidebars = {
           items: [
             {
               type: 'category',
-              label: 'Software Development Kits (SDKs)',
+              label: 'SDKs',
               link: {
                 type: 'doc',
                 id: 'guides/platform/software-development-kit/software-development-kit',
@@ -133,8 +136,9 @@ const sidebars = {
                 'guides/platform/software-development-kit/graphql-requests',
               ],
             },
-            'guides/platform/using-the-platform-with-mcp',
+            doc('guides/platform/using-the-platform-with-mcp', 'MCP Server'),
             'guides/platform/enjin-discord-bot',
+            'guides/platform/tools',
           ],
         },
         {
@@ -153,7 +157,7 @@ const sidebars = {
       label: 'API Reference',
       className: 'sidebar-section sidebar-section--api',
       items: [
-        'api-reference/api-reference',
+        doc('api-reference/api-reference', 'Overview'),
         'api-reference/important-arguments',
         {
           type: 'category',
@@ -193,7 +197,7 @@ const sidebars = {
       label: 'Blockchain',
       className: 'sidebar-section sidebar-section--blockchain',
       items: [
-        'enjin-blockchain/enjin-blockchain',
+        doc('enjin-blockchain/enjin-blockchain', 'Overview'),
         {
           type: 'category',
           label: 'Staking',
@@ -222,17 +226,17 @@ const sidebars = {
       label: 'Run a Node',
       className: 'sidebar-section sidebar-section--node',
       items: [
-        'guides/blockchain/running-nodes/enjin-blockchain-nodes/enjin-blockchain-nodes',
-        'guides/blockchain/running-nodes/enjin-blockchain-nodes/running-a-node',
-        'guides/blockchain/running-nodes/enjin-blockchain-nodes/run-relaychain-node',
-        'guides/blockchain/running-nodes/enjin-blockchain-nodes/run-matrixchain-node',
+        doc('guides/blockchain/running-nodes/enjin-blockchain-nodes/enjin-blockchain-nodes', 'Overview'),
+        doc('guides/blockchain/running-nodes/enjin-blockchain-nodes/running-a-node', 'Requirements'),
+        doc('guides/blockchain/running-nodes/enjin-blockchain-nodes/run-relaychain-node', 'Relaychain Node'),
+        doc('guides/blockchain/running-nodes/enjin-blockchain-nodes/run-matrixchain-node', 'Matrixchain Node'),
         {
           type: 'category',
-          label: 'Validators',
+          label: 'Run a Validator',
           items: [
-            'guides/blockchain/running-nodes/operating-relaychain-validator/running-a-validator',
-            'guides/blockchain/running-nodes/operating-relaychain-validator/security-best-practices-for-validators',
-            'guides/blockchain/running-nodes/operating-relaychain-validator/how-to-stop-validating',
+            doc('guides/blockchain/running-nodes/operating-relaychain-validator/running-a-validator', 'Set Up a Validator'),
+            doc('guides/blockchain/running-nodes/operating-relaychain-validator/security-best-practices-for-validators', 'Security Best Practices'),
+            doc('guides/blockchain/running-nodes/operating-relaychain-validator/how-to-stop-validating', 'Stop Validating'),
           ],
         },
       ],

@@ -1,5 +1,6 @@
 ---
 title: "Enjin Blockchain Nodes"
+pagination_label: "Enjin Blockchain Nodes"
 slug: "../about-enjin-blockchain-nodes"
 ---
 
