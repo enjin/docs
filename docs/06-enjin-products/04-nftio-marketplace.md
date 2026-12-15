@@ -1,7 +1,7 @@
 ---
 title: "NFT.io Marketplace"
 slug: "nftio-marketplace"
-description: "nft-io-marketplace"
+description: "NFT.io is the NFT marketplace for Enjin Blockchain. Browse collections, list NFTs and create Enjin Beams."
 ---
 ## What is NFT.io?
 

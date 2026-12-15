@@ -1,7 +1,7 @@
 ---
 title: "Minting Tokens"
 slug: "minting-a-token"
-description: "Enhance your blockchain assets by adding custom metadata, providing additional details and functionalities to your tokens."
+description: "Mint tokens into player wallets with the Enjin Platform dashboard, API or SDKs."
 ---
 
 import GlossaryTerm from '@site/src/components/GlossaryTerm';
