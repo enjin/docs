@@ -31,6 +31,7 @@ Infusing ENJ locks Enjin Coin inside each unit of a <GlossaryTerm id="multitoken
 - The infused amount of a token can be increased. It can never be decreased.
 
 See the [ENJ Infusion guide](/02-guides/01-platform/03-advanced-mechanics/05-enj-infusion.md) for how to infuse tokens through the Enjin Platform.
+
 ## Minimum Account Balance (Existential Deposit)
 
 To keep an Enjin Coin Account active on the network, the wallet must hold **at least 0.1 ENJ**. If the balance drops below this threshold, the account may be **automatically deleted** - unless the transfer uses the `keepAlive` flag set to `true`.
