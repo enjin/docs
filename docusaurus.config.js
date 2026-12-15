@@ -110,11 +110,38 @@ const config = {
           src: 'img/logo.svg',
         },
         items: [
-          {type: 'docSidebar', sidebarId: 'startHere', position: 'left', label: 'Start Here'},
-          {type: 'docSidebar', sidebarId: 'build', position: 'left', label: 'Build'},
-          {type: 'docSidebar', sidebarId: 'apiReference', position: 'left', label: 'API Reference'},
-          {type: 'docSidebar', sidebarId: 'blockchain', position: 'left', label: 'Blockchain'},
-          {type: 'docSidebar', sidebarId: 'runNode', position: 'left', label: 'Run a Node'},
+          // Each tab links to the first page of a sidebar section. activeBaseRegex
+          // decides which tab is highlighted, from the page URL.
+          {
+            to: '/getting-started/introduction',
+            label: 'Start Here',
+            position: 'left',
+            activeBaseRegex: '^/(getting-started/(introduction|quick-start-guide)|enjin-products/)',
+          },
+          {
+            to: '/enjin-platform',
+            label: 'Build',
+            position: 'left',
+            activeBaseRegex: '^/(enjin-platform|guides/platform/|getting-started/(using-|how-to-use-graphql))',
+          },
+          {
+            to: '/api-reference',
+            label: 'API Reference',
+            position: 'left',
+            activeBaseRegex: '^/api-reference',
+          },
+          {
+            to: '/enjin-blockchain/infrastructure',
+            label: 'Blockchain',
+            position: 'left',
+            activeBaseRegex: '^/(enjin-blockchain/|guides/blockchain/relaychain/)',
+          },
+          {
+            to: '/guides/blockchain/running-nodes/about-enjin-blockchain-nodes',
+            label: 'Run a Node',
+            position: 'left',
+            activeBaseRegex: '^/guides/blockchain/(running-nodes/|running-enjin-indexer)',
+          },
           {href: 'https://chatgpt.com/g/g-678f70643d2c8191a78baff699e46e5f-enjin-platform-ai', label: 'AI Assistant', position: 'left'},
           {href: 'https://enjin.io/changelog', label: 'Changelog', position: 'left'},
           {href: '/tools', label: 'Tools', position: 'left'},
