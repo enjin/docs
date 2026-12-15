@@ -47,6 +47,10 @@ const config = {
           {from: '/enjin-blockchain/enjin-matrixchain', to: '/enjin-blockchain/infrastructure'},
           {from: '/guides/blockchain/running-enjin-indexer', to: '/enjin-blockchain/infrastructure'},
           {
+            from: '/enjin-blockchain-nodes/building-from-source',
+            to: '/guides/blockchain/running-nodes/about-enjin-blockchain-nodes',
+          },
+          {
             from: '/guides/platform/advanced-mechanics/enforced-rarity',
             to: '/guides/platform/managing-tokens/creating-collections',
           },

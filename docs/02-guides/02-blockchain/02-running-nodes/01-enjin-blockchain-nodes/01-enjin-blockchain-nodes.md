@@ -2,54 +2,42 @@
 title: "Enjin Blockchain Nodes"
 pagination_label: "Enjin Blockchain Nodes"
 slug: "../about-enjin-blockchain-nodes"
+description: "Choose the right Enjin Blockchain node: a Relaychain node, a Matrixchain node, an archive node or a validator."
 ---
 
-import GlossaryTerm from '@site/src/components/GlossaryTerm';
+A node connects to Enjin Blockchain, keeps its own copy of the chain and answers requests over RPC. This section covers running one yourself.
 
-## Types of Nodes
+:::tip Most games and apps don't need a node
+The [Enjin Platform](/05-enjin-platform/05-enjin-platform.md) is a hosted API that reads the chain and sends transactions for you.
+:::
 
-Enjin supports three types of nodes, RPC, collator, and archive. Choosing the type of node that best suits your use case is crucial since each type has specific requirements and uses. The good news is that you only need to compile the node once, and then you can run it as an RPC node, collator, or archive node.
+## Which Node Do I Need?
+
+| You want to                                                                              | Run                              | Guide |
+|------------------------------------------------------------------------------------------|----------------------------------|-------|
+| Work with NFTs, tokens, fuel tanks or the marketplace through your own endpoint          | Matrixchain node                 | [Run a Matrixchain Node](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/03-run-matrixchain-node.md) |
+| Work with staking or nomination pools through your own endpoint                          | Relaychain node                  | [Run a Relaychain Node](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/02-run-relaychain-node.md) |
+| Look up balances or other state from any point in the past                               | Either node, in archive mode     | [Archive Node](#archive-node) |
+| Produce blocks on Enjin Relaychain and earn staking rewards                              | Relaychain node, plus bonded ENJ | [Set Up a Validator](/02-guides/02-blockchain/02-running-nodes/02-operating-relaychain-validator/01-running-a-validator.md) |
+
+Check the [node requirements](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/01-running-a-node.md) before you start.
+
+## Node Types
 
 ### RPC Node
 
-An RPC node is a type of node that can connect to the Enjin network and participate in it. Typically, it is hosted on a remote server and accessed by client-side applications as an RPC or WS endpoint, serving as a connection interface to the Matrixchain. However, RPC nodes do not store the entire history of the chain, meaning they cannot provide historical data. It is important to consider this limitation when choosing an RPC node for your use case.
-
-### Collator Node
-
-A collator node is responsible for maintaining a Matrixchain by collecting transactions from users and producing state transition proofs for Relaychain validators. Collators also maintain a full node for the Relaychain and a full node for their particular Matrixchain. This means they retain all the necessary information to author new blocks and execute transactions the same way as validators do on current PoS blockchains. Typically, collators will collate and execute transactions to create a block, then broadcast it to other collators and Relaychain validators on the network.
-
-:::warning
-Currently, the functionality of running a collator node and the associated rewards system is not available. We will be sure to provide updates as soon as these features become available.
-:::
+The default. It serves your application over HTTP and WebSocket. It keeps recent state only, so it can't answer questions such as "what was this balance last year?".
 
 ### Archive Node
 
-An archive node stores the complete history of the network and is typically used by developers for testing applications and running analytics. It is also used by blockchain explorers to enable users to explore the entire state of the chain, as well as by collators to verify the network's state. However, running an archive node requires significantly more disk space compared to other node types.
+An RPC node that keeps the state of every past block. Block explorers, analytics and accounting tools need one. It uses much more disk space. Both node guides show the option that turns it on.
 
-## Network Participation
+### Validator
 
-Users can earn rewards by running a collator node to participate in the Enjin network. However, it's essential to understand that collators do not secure the network. In Enjin, PoA (Proof of Authority) consensus is used, and block producers or collators are chosen from the list of authorized validators. More collators do not necessarily mean a better or more secure network since Relaychain validators will reject an invalid Matrixchain block.
-Having too many collators can also slow down the network. The only power that collators possess is transaction censorship. To avoid censorship, a Matrixchain must have some neutral collators, but not necessarily a majority. In theory, the censorship problem can be solved by having only one honest collator.
+A validator is a Relaychain node with ENJ bonded to it. It produces and checks blocks on Enjin Relaychain. You set up and sync a Relaychain node first, then register it as a validator. Mistakes can cost you part of your stake, so read the [validator guide](/02-guides/02-blockchain/02-running-nodes/02-operating-relaychain-validator/01-running-a-validator.md) in full first.
 
-## Staking
+To earn staking rewards without running a server, [join a nomination pool](/02-guides/02-blockchain/01-relaychain/04-joining-nomination-pools.md).
 
-The management of collators on the Enjin Matrixchain is handled by the collator staking pallet. This pallet selects and rewards block producers for each round. Two types of rewards are generated for every block created, which are collected from transaction tips and fees. These fees are then transferred to the fee distribution account at the end of every block. The accumulated fees are then distributed at the end of every session by the Pools pallet to registered pools. Currently, the collator <GlossaryTerm id="pool" /> receives a 70% share from the fee distribution. The collator staking pallet then distributes these rewards to collators at the end of each session using the funds received in the collator pool account.
+### Collator
 
-## Rewards
-
-The formula for calculating the block reward is:
-reward = `blocks_authored_by_collator \* reward_per_block`
-where `reward_per_block = total_reward_per_session / total_blocks_in_session`
-The rewards are then distributed depending on the type of collator:
-
-- Invulnerable Collators: the fees are transferred back to the fee distribution account
-- Other Collators: fees are transferred to collator accounts
-
-## Collator selection
-
-Collators are selected for each session based on the following criteria:
-
-- Invulnerable nodes are always selected as collators
-- The remaining number of collators (`MaxCollators - Invulnerables`) is filled with the top candidates ordered by total stake (Collator's own funds and nominators' funds).
-
-Invulnerable nodes can only be set by governance or <GlossaryTerm id="sudo" />.
+Collators produce blocks on Enjin Matrixchain. Running your own collator is not available at the moment.

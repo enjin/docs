@@ -1,7 +1,15 @@
 ---
-title: "Running a Validator"
+title: "Set Up a Validator"
 slug: "run-a-validator"
+description: "Turn a synced Enjin Relaychain node into a validator: hardware, session keys, bonding ENJ and joining the active set."
 ---
+A validator is an Enjin Relaychain node with ENJ bonded to it. The order is:
+
+1. [Run a Relaychain node](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/02-run-relaychain-node.md) and let it sync.
+2. Generate session keys, bond ENJ and start validating. This page covers that part.
+
+If you only need an RPC endpoint, you need step 1 only.
+
 ## Preliminaries​
 
 Operating a Validator carries significant responsibility. You're responsible for both your stake and that of your nominators. Errors can lead to a loss of tokens and harm your reputation. Despite this, being a Validator can be fulfilling as you help secure a decentralized network and increase your holdings.
@@ -12,12 +20,12 @@ You should have strong system administration skills before trying to run your ow
 
 ### How much ENJ do I need to become an Active Validator?
 
-There's a distinction between becoming a Validator, and becoming an Active Validator. In order to become a Validator, you need to bond a minimum of 15,000 ENJ. However, becoming an Active Validator requires further economical backing. There is currently a maximum of 13 Active Validators, and so your total stake must be within the top 13. The total stake of a Validator consists of the Validator's own stake, along with the collective stake of all nominators that nominate it. Outside of the top 13, your Validator will remain waiting.
+There's a distinction between becoming a Validator, and becoming an Active Validator. In order to become a Validator, you need to bond a minimum of 15,000 ENJ. However, becoming an Active Validator requires further economical backing. The number of Active Validators is limited by the network (30 as of December 2026), so your total stake must be high enough to place within that limit. The total stake of a Validator consists of the Validator's own stake, along with the collective stake of all nominators that nominate it. Below that, your Validator will remain waiting.
 
 The simplest way to estimate the required stake would be to navigate to the `Staking` \> `Targets` page on the Enjin Console and read the value of "Lowest Staked" and staking an additional 1 ENJ on-top of that value.
 
 :::note
-The minimum backing required to become an Active Validator on Enjin Relaychain, as of era 659, is 32.5 million ENJ.
+As of era 1274 (December 2026), the lowest total stake of an Active Validator on Enjin Relaychain is about 16.2 million ENJ.
 :::
 
 :::danger Operating an insecure or improper setup may result in loss of ENJ!
@@ -77,7 +85,7 @@ If you skip this step, your Validator may miss chances to author blocks. If the 
 
 ### Running a Relaychain Node
 
-You can refer to the page on [Running a Relaychain Node](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/02-run-relaychain-node.md) in order to get setup.
+Follow [Run a Relaychain Node](/02-guides/02-blockchain/02-running-nodes/01-enjin-blockchain-nodes/02-run-relaychain-node.md) to set up the node.
 
 #### Synchronize Chain State
 
@@ -176,7 +184,7 @@ Enter the amount that you would like to bond into the `value bonded` field. In t
 
 For the `payment destination` there are three options:
 
-- **Stash account (increase the amount at stake):** this option allows your Validator's stake to keep increasing with each payout. This can be beneficial as it results in your Validator's stake (and, in-turn, your total stake) to keep increasing and thereby make you more likely to remain an Active Validator by being in the top 13.
+- **Stash account (increase the amount at stake):** this option allows your Validator's stake to keep increasing with each payout. This can be beneficial as it results in your Validator's stake (and, in-turn, your total stake) to keep increasing and thereby make you more likely to remain an Active Validator.
 - **Stash account (do not increase the amount at stake):** this option allows you to receive ENJ directly back to your stash account, though the amount is not added to your Validator's stake.
 - **Specified payment account:** this option allows you to specify an alternative account (unrelated to the stash account) which will receive any payouts.
 - You can then select `next` to continue the setup.
@@ -203,7 +211,7 @@ Congratulations! If you've followed everything correctly, you're now officially 
 
 ### Validator Set - when are new Validators selected?
 
-Validators are selected at the start of the final epoch in a given era. For the Enjin Relaychain, this means on the 6th epoch (20th hour) of the era. In order to be selected, you must be one of the top 13 Validators based on total stake and not currently chilled or slashed.
+Validators are selected at the start of the final epoch in a given era. For the Enjin Relaychain, this means on the 6th epoch (20th hour) of the era. In order to be selected, your total stake must rank within the Active Validator limit, and you must not be chilled or slashed.
 
 ### When will my Validator become active?
 
