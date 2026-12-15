@@ -201,36 +201,35 @@
   display: none;
 }
 
-/* Navbar: keep the labels on one line at laptop widths. Under 1150px there is
-   not enough room, so labels can wrap until the mobile menu takes over (996px). */
-@media (min-width: 1150px) {
+/* Navbar: labels stay on one line, with tighter spacing on narrow desktops. */
+@media (min-width: 997px) {
   .navbar__link,
   .navbar__title {
     white-space: nowrap;
   }
+
+  .navbar__inner .navbar__platform-link {
+    margin: 0 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    background: var(--ifm-color-primary);
+    color: #fff;
+  }
+
+  .navbar__inner .navbar__platform-link:hover {
+    background: var(--ifm-color-primary-dark);
+    color: #fff;
+  }
 }
 
-@media (min-width: 997px) and (max-width: 1500px) {
+@media (min-width: 997px) and (max-width: 1200px) {
   .navbar__item {
-    padding-left: 0.45rem;
-    padding-right: 0.45rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 
-  .navbar__link {
-    font-size: 0.9rem;
-  }
-}
-
-@media (min-width: 997px) and (max-width: 1300px) {
   .navbar .DocSearch-Button-Placeholder,
   .navbar .DocSearch-Button-Keys {
-    display: none;
-  }
-}
-
-/* Logo only, so the title is not cut off. */
-@media (min-width: 997px) and (max-width: 1199px) {
-  .navbar__title {
     display: none;
   }
 }

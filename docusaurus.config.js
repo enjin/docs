@@ -123,7 +123,7 @@ const config = {
             to: '/enjin-platform',
             label: 'Build',
             position: 'left',
-            activeBaseRegex: '^/(enjin-platform|guides/platform/|getting-started/(using-|how-to-use-graphql))',
+            activeBaseRegex: '^/(enjin-platform|tools|guides/platform/|getting-started/(using-|how-to-use-graphql))',
           },
           {
             to: '/api-reference',
@@ -143,19 +143,24 @@ const config = {
             position: 'left',
             activeBaseRegex: '^/guides/blockchain/running-nodes/',
           },
-          {href: 'https://chatgpt.com/g/g-678f70643d2c8191a78baff699e46e5f-enjin-platform-ai', label: 'AI Assistant', position: 'left'},
-          {href: 'https://enjin.io/changelog', label: 'Changelog', position: 'left'},
-          {href: '/tools', label: 'Tools', position: 'left'},
-
           {
-            href: 'https://console.enjin.io',
-            label: 'Blockchain Console',
-            position: 'right',
+            type: 'dropdown',
+            label: 'Resources',
+            position: 'left',
+            items: [
+              // href, not to: the Tools page sits under Build, so only that tab should light up
+              {href: '/tools', label: 'Tools'},
+              {href: 'https://console.enjin.io', label: 'Blockchain Console'},
+              {href: 'https://chatgpt.com/g/g-678f70643d2c8191a78baff699e46e5f-enjin-platform-ai', label: 'AI Assistant'},
+              {href: 'https://enjin.io/changelog', label: 'Changelog'},
+              {href: 'https://www.enjinstatus.com/', label: 'Service Status'},
+            ],
           },
           {
-            href: 'https://www.enjinstatus.com/',
-            label: 'Service Status',
+            href: 'https://platform.enjin.io',
+            label: 'Open Platform',
             position: 'right',
+            className: 'navbar__platform-link',
           },
         ],
       },

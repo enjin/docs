@@ -1,5 +1,6 @@
 ---
 title: "Enjin Blockchain"
+pagination_label: "Enjin Blockchain"
 slug: "infrastructure"
 description: "Enjin Blockchain is made up of Enjin Relaychain, which handles security, staking and governance, and Enjin Matrixchain, where NFTs, fuel tanks and the marketplace live."
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Enjin Platform"
+pagination_label: "Enjin Platform"
 slug: "../enjin-platform"
 description: "The Enjin Platform is a cloud-based GraphQL API for building, managing, and integrating blockchain-based assets in your applications."
 ---
