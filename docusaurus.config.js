@@ -49,6 +49,19 @@ const config = {
             from: '/guides/platform/advanced-mechanics/enforced-rarity',
             to: '/guides/platform/managing-tokens/creating-collections',
           },
+          // Category pages that the generated sidebar used to create
+          {from: ['/category/getting-started', '/category/enjin-products'], to: '/getting-started/introduction'},
+          {from: ['/category/integration-guides', '/category/platform'], to: '/enjin-platform'},
+          {from: '/category/blockchain', to: '/enjin-blockchain/infrastructure'},
+          {from: '/category/relaychain', to: '/enjin-blockchain/enjin-relaychain/validator-staking'},
+          {
+            from: '/category/running-nodes',
+            to: '/guides/blockchain/running-nodes/about-enjin-blockchain-nodes',
+          },
+          {
+            from: '/category/operating-a-relaychain-validator',
+            to: '/guides/blockchain/running-nodes/operating-relaychain-validator/run-a-validator',
+          },
         ],
       },
     ],
@@ -97,13 +110,11 @@ const config = {
           src: 'img/logo.svg',
         },
         items: [
-          {
-            type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
-            position: 'left',
-            label: 'Docs',
-          },
-          {to: '/api-reference', label: 'API Reference', position: 'left'},
+          {type: 'docSidebar', sidebarId: 'startHere', position: 'left', label: 'Start Here'},
+          {type: 'docSidebar', sidebarId: 'build', position: 'left', label: 'Build'},
+          {type: 'docSidebar', sidebarId: 'apiReference', position: 'left', label: 'API Reference'},
+          {type: 'docSidebar', sidebarId: 'blockchain', position: 'left', label: 'Blockchain'},
+          {type: 'docSidebar', sidebarId: 'runNode', position: 'left', label: 'Run a Node'},
           {href: 'https://chatgpt.com/g/g-678f70643d2c8191a78baff699e46e5f-enjin-platform-ai', label: 'AI Assistant', position: 'left'},
           {href: 'https://enjin.io/changelog', label: 'Changelog', position: 'left'},
           {href: '/tools', label: 'Tools', position: 'left'},
@@ -127,12 +138,12 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Getting Started',
-                to: 'category/getting-started',
+                label: 'Start Here',
+                to: 'getting-started/introduction',
               },
               {
-                label: 'Guides',
-                to: 'category/integration-guides',
+                label: 'Build',
+                to: 'enjin-platform',
               },
               {
                 label: 'API Reference',
@@ -143,12 +154,8 @@ const config = {
                 to: 'enjin-blockchain/infrastructure',
               },
               {
-                label: 'Enjin Platform',
-                to: 'enjin-platform',
-              },
-              {
-                label: 'Enjin Products',
-                to: 'category/enjin-products',
+                label: 'Run a Node',
+                to: 'guides/blockchain/running-nodes/about-enjin-blockchain-nodes',
               },
             ],
           },

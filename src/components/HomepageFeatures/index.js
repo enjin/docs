@@ -13,7 +13,7 @@ const FeatureList = [
   {
     title: 'Integration Guides',
     description: 'Accelerate your development with official Enjin SDKs. Access comprehensive documentation, code examples, and usage guides for various languages and platforms.',
-    link: 'category/integration-guides',
+    link: 'enjin-platform',
     buttonText: 'View Guides',
   },
   {
