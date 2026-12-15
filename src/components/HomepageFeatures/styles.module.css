@@ -1,26 +1,14 @@
 .features {
-  padding: 6rem 0;
+  padding: 2rem 0;
   width: 100%;
-  background: var(--features-bg);
 }
 
-.features .container {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
+/* Cancels the column padding so the cards line up with the hero. */
 .features .row {
   display: flex;
   flex-wrap: wrap;
   row-gap: 2rem;
-  margin: 0;
-}
-
-@media (max-width: 996px) {
-  .features .row {
-    grid-template-columns: 1fr;
-    padding: 0 1rem;
-  }
+  margin: 0 calc(-1 * var(--ifm-spacing-horizontal));
 }
 
 .featureCard {

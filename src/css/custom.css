@@ -18,7 +18,6 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
   --ifm-background-color: #ffffff;
   --ifm-background-surface-color: #f8f8f8;
-  --features-bg: #fff;
   --feature-card-bg: #f7f7fb;
   --feature-card-border: #eeeef3;
   --feature-card-hover-border: #e0e0e8;
@@ -44,7 +43,6 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
   --ifm-background-color: #13141c;
   --ifm-background-surface-color: #1a1b26;
-  --features-bg: #1e2232;
   --feature-card-bg: #ffffff0d;
   --feature-card-border: #ffffff1a;
   --feature-card-hover-border: rgba(117, 103, 206, 0.5);
@@ -196,4 +194,43 @@
 
 .sidebar-section--node {
   --sidebar-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='8' rx='2' ry='2'/%3E%3Crect x='2' y='14' width='20' height='8' rx='2' ry='2'/%3E%3Cline x1='6' y1='6' x2='6.01' y2='6'/%3E%3Cline x1='6' y1='18' x2='6.01' y2='18'/%3E%3C/svg%3E");
+}
+
+/* Homepage (docs/index.mdx): no breadcrumb bar above the hero. */
+.docs-doc-id-index .theme-doc-breadcrumbs {
+  display: none;
+}
+
+/* Navbar: keep the labels on one line at laptop widths. Under 1150px there is
+   not enough room, so labels can wrap until the mobile menu takes over (996px). */
+@media (min-width: 1150px) {
+  .navbar__link,
+  .navbar__title {
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 997px) and (max-width: 1500px) {
+  .navbar__item {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .navbar__link {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 997px) and (max-width: 1300px) {
+  .navbar .DocSearch-Button-Placeholder,
+  .navbar .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+/* Logo only, so the title is not cut off. */
+@media (min-width: 997px) and (max-width: 1199px) {
+  .navbar__title {
+    display: none;
+  }
 }
