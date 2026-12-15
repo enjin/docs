@@ -4,7 +4,9 @@
 
 /**
  * One sidebar for the whole site, split into five sections. The navbar tabs
- * link to the first page of each section. The sidebar is defined by hand, so
+ * link to the first page of each section. Sections start closed, and the one
+ * holding the current page opens. The icon for each section is set by its
+ * className in src/css/custom.css. The sidebar is defined by hand, so
  * a new page shows up in the navigation only after it is added to the right
  * group below. Page URLs come from the file path and slug, not from this file.
  *
@@ -15,7 +17,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Start Here',
-      collapsed: false,
+      className: 'sidebar-section sidebar-section--start',
       items: [
         'getting-started/introduction',
         {
@@ -34,7 +36,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Build',
-      collapsed: false,
+      className: 'sidebar-section sidebar-section--build',
       items: [
         'enjin-platform/enjin-platform',
         {
@@ -149,7 +151,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'API Reference',
-      collapsed: false,
+      className: 'sidebar-section sidebar-section--api',
       items: [
         'api-reference/api-reference',
         'api-reference/important-arguments',
@@ -189,7 +191,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Blockchain',
-      collapsed: false,
+      className: 'sidebar-section sidebar-section--blockchain',
       items: [
         'enjin-blockchain/enjin-blockchain',
         {
@@ -218,7 +220,7 @@ const sidebars = {
     {
       type: 'category',
       label: 'Run a Node',
-      collapsed: false,
+      className: 'sidebar-section sidebar-section--node',
       items: [
         'guides/blockchain/running-nodes/enjin-blockchain-nodes/enjin-blockchain-nodes',
         'guides/blockchain/running-nodes/enjin-blockchain-nodes/running-a-node',
