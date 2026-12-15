@@ -1,67 +1,79 @@
 ---
-title: "Hosting an Enjin Node"
+title: "Node Requirements"
 slug: "running-a-node"
-description: "Running an Enjin node allows you to connect to the Enjin network, expose the RPC endpoint, and author blocks. This guide walks you through the process of running your own node locally and on a remote server."
+description: "Hardware, ports and setup you need before running an Enjin Relaychain or Enjin Matrixchain node."
 ---
-## Requirements
 
-In general, requirements for running an Enjin node are quite similar to running a Substrate node.
+These requirements apply to both Relaychain and Matrixchain nodes. Validators need faster hardware, listed under [Reference Hardware](/02-guides/02-blockchain/02-running-nodes/02-operating-relaychain-validator/01-running-a-validator.md#reference-hardware).
 
-Therefore, if you are not sure about specific details, you can always refer to the [official Substrate documentation](https://substrate.dev/docs/en/knowledgebase/getting-started/). However, building a Matrixchain Node, i.e. Enjin Matrixchain node, requires a little more time and resources, since Matrixchain nodes also run a full Relaychain node.
+## Software
 
-### Hardware
+The node guides use [Docker](https://docs.docker.com/engine/install/) with the Compose plugin.
 
-For building and running an Enjin node, the recommended hardware is:
+## Hardware
 
-| Component  | Requirement           |
+| Component  | Recommended           |
 | :--------- | :-------------------- |
 | OS         | Ubuntu 20.04 or newer |
 | CPU        | 4 cores               |
 | RAM        | 16 GB                 |
-| Disk Space | 256 GB SSD            |
+| Disk space | 256 GB SSD            |
 
 :::tip
-It is recommended to have more disk space available (512 GB+) if you are running an Archive Node.
+Plan for 512 GB or more if you run an archive node. A Matrixchain node also runs a Relaychain node inside it, so it stores data for both chains.
 :::
 
-### Ports
+## Ports {#ports}
 
-This table shows the default ports that are used by the Enjin Matrixchain node and embedded Relaychain node:
+These are the default ports:
 
 | Description     | Ingress Port         | Egress Port               |
 | :-------------- | :------------------- | :------------------------ |
 | P2P             | **TCP** 30333, 30334 | **TCP** 443, 30333, 30334 |
-| RPC (HTTP & WS) | **TCP** 9933         | -                         |
+| RPC (HTTP & WS) | **TCP** 9944         | -                         |
 | Prometheus      | **TCP** 9615         | -                         |
 
-This table shows the ports that are recommended to be exposed depending on the type of node you are running:
+Port 30334 is used by the Relaychain node inside a Matrixchain node.
 
-| Description     | Archive / RPC | Collator / Validator |
-| :-------------- | :------------ | :------------------- |
-| P2P             | **required**  | **required**         |
-| RPC (HTTP & WS) | ✅             | ❌                    |
-| Prometheus      | ✅             | ✅                    |
+Open these ports depending on the type of node:
+
+| Description     | RPC / Archive | Validator    |
+| :-------------- | :------------ | :----------- |
+| P2P             | **required**  | **required** |
+| RPC (HTTP & WS) | ✅             | ❌            |
+| Prometheus      | ✅             | ✅            |
 
 ## Advanced
 
-This section covers advanced topics associated with running the Enjin node.
-
 ### Node Key
 
-Substrate nodes use node keys for identification in peer-to-peer communication. To generate a node key, use the [subkey tool](https://docs.substrate.io/reference/command-line-tools/subkey/), which can be downloaded using the following command:
+Each node has a key that identifies it to its peers. The node creates one in its data directory on first start, so most operators can skip this step.
 
-`cargo install --force --git https://github.com/paritytech/substrate subkey`
+To create the key yourself, for example to know the node's peer ID in advance:
 
-After installing the [subkey tool](https://docs.substrate.io/reference/command-line-tools/subkey/), you can generate the node key using the following command:
+```bash
+docker run --rm -v /data:/chainstate enjin/relaychain:<version> \
+  key generate-node-key --file=/chainstate/node.key
+```
 
-`subkey generate-node-key --file ./node.key # or any other path`
+The command prints the peer ID. Then add `--node-key-file=/chainstate/node.key` to the node's `command` list. The same key file works for a Matrixchain node.
 
-### Purging the chain
+### Purging the Chain
 
-To begin anew, without any chain history, you may want to purge the chain.
+Purging deletes the node's copy of the chain, so it syncs again from the start.
 
 :::danger
-The following will command will purge the chain data for the Enjin Matrixchain
+This deletes the node's chain data. Stop the node with `docker compose down` first.
 :::
 
-`./target/release/matrixchain purge-chain --chain mainnet`
+For a Relaychain node:
+
+```bash
+docker compose run --rm relaychain purge-chain --chain=enjin --base-path=/chainstate
+```
+
+For a Matrixchain node:
+
+```bash
+docker compose run --rm matrixchain purge-chain --parachain --chain=mainnet --base-path=/chainstate
+```

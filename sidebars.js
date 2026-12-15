@@ -230,6 +230,7 @@ const sidebars = {
         doc('guides/blockchain/running-nodes/enjin-blockchain-nodes/running-a-node', 'Requirements'),
         doc('guides/blockchain/running-nodes/enjin-blockchain-nodes/run-relaychain-node', 'Relaychain Node'),
         doc('guides/blockchain/running-nodes/enjin-blockchain-nodes/run-matrixchain-node', 'Matrixchain Node'),
+        'guides/blockchain/running-nodes/enjin-blockchain-nodes/upgrade-a-node',
         {
           type: 'category',
           label: 'Run a Validator',

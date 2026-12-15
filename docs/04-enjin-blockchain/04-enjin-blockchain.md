@@ -35,7 +35,7 @@ Guides:
 - [Staking Integration Guide](/02-guides/02-blockchain/01-relaychain/02-staking-integrtion-guide.md)
 - [Creating Nomination Pools](/02-guides/02-blockchain/01-relaychain/03-creating-nomination-pools.md)
 - [Joining Nomination Pools](/02-guides/02-blockchain/01-relaychain/04-joining-nomination-pools.md)
-- [Running a Validator](/02-guides/02-blockchain/02-running-nodes/02-operating-relaychain-validator/01-running-a-validator.md)
+- [Set Up a Validator](/02-guides/02-blockchain/02-running-nodes/02-operating-relaychain-validator/01-running-a-validator.md)
 
 ## Enjin Matrixchain {#enjin-matrixchain}
 
