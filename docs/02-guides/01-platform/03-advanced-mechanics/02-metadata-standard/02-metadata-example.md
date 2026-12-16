@@ -136,7 +136,7 @@ mutation HideCollection($id: BigInt!) {
   CreateTransaction(
     transaction: {
       setCollectionAttribute: {
-        collectionId: $id
+        id: $id
         key: "hidden"
         value: "true"
       }

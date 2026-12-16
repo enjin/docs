@@ -68,9 +68,9 @@ Since this request requires a <GlossaryTerm id="transaction" />, it must be sign
 
 Freeze and thaw are split into four discriminator actions on `CreateTransaction`:
 
-- `freezeCollection: { collectionId }`
+- `freezeCollection: { id }`
 - `freezeToken: { collectionId, tokenId, state }` — where `state` is `PERMANENT`, `TEMPORARY`, or `NEVER`.
-- `thawCollection: { collectionId }`
+- `thawCollection: { id }`
 - `thawToken: { collectionId, tokenId, state }`
 
 :::info C++ SDK coming soon
@@ -89,7 +89,7 @@ mutation FreezeCollection {
     network: ENJIN  # or CANARY for testnet
     chain: MATRIX
     transaction: {
-      freezeCollection: { collectionId: 36105 }
+      freezeCollection: { id: 36105 }
     }
   ) {
     uuid
@@ -104,7 +104,7 @@ mutation FreezeCollection {
 curl --location 'https://platform.enjin.io/graphql' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Bearer YOUR_API_TOKEN' \
--d '{"query":"mutation FreezeCollection($collectionId: BigInt!) {\r\n  CreateTransaction(\r\n    network: ENJIN\r\n    chain: MATRIX\r\n    transaction: { freezeCollection: { collectionId: $collectionId } }\r\n  ) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"collectionId":36105}}'
+-d '{"query":"mutation FreezeCollection($collectionId: BigInt!) {\r\n  CreateTransaction(\r\n    network: ENJIN\r\n    chain: MATRIX\r\n    transaction: { freezeCollection: { id: $collectionId } }\r\n  ) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"collectionId":36105}}'
 ```
   </TabItem>
   <TabItem value="csharp-sdk" label="c# SDK">
@@ -126,7 +126,7 @@ var mutation = new MutationQueryBuilder()
         {
             FreezeCollection = new FreezeCollectionInput
             {
-                CollectionId = 36105,
+                Id = 36105,
             },
         });
 
@@ -209,7 +209,7 @@ fetch('https://platform.enjin.io/graphql', {
         CreateTransaction(
           network: ENJIN
           chain: MATRIX
-          transaction: { freezeCollection: { collectionId: $collectionId } }
+          transaction: { freezeCollection: { id: $collectionId } }
         ) {
           uuid
           action
@@ -234,7 +234,7 @@ axios.post('https://platform.enjin.io/graphql', {
       CreateTransaction(
         network: ENJIN
         chain: MATRIX
-        transaction: { freezeCollection: { collectionId: $collectionId } }
+        transaction: { freezeCollection: { id: $collectionId } }
       ) {
         uuid
         action
@@ -259,7 +259,7 @@ mutation FreezeCollection($collectionId: BigInt!) {
   CreateTransaction(
     network: ENJIN
     chain: MATRIX
-    transaction: { freezeCollection: { collectionId: $collectionId } }
+    transaction: { freezeCollection: { id: $collectionId } }
   ) {
     uuid
     action
@@ -515,7 +515,7 @@ mutation ThawCollection {
     network: ENJIN  # or CANARY for testnet
     chain: MATRIX
     transaction: {
-      thawCollection: { collectionId: 36105 }
+      thawCollection: { id: 36105 }
     }
   ) {
     uuid
@@ -530,7 +530,7 @@ mutation ThawCollection {
 curl --location 'https://platform.enjin.io/graphql' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Bearer YOUR_API_TOKEN' \
--d '{"query":"mutation ThawCollection($collectionId: BigInt!) {\r\n  CreateTransaction(\r\n    network: ENJIN\r\n    chain: MATRIX\r\n    transaction: { thawCollection: { collectionId: $collectionId } }\r\n  ) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"collectionId":36105}}'
+-d '{"query":"mutation ThawCollection($collectionId: BigInt!) {\r\n  CreateTransaction(\r\n    network: ENJIN\r\n    chain: MATRIX\r\n    transaction: { thawCollection: { id: $collectionId } }\r\n  ) {\r\n    uuid\r\n    action\r\n    state\r\n  }\r\n}","variables":{"collectionId":36105}}'
 ```
   </TabItem>
   <TabItem value="csharp-sdk" label="c# SDK">
@@ -552,7 +552,7 @@ var mutation = new MutationQueryBuilder()
         {
             ThawCollection = new ThawCollectionInput
             {
-                CollectionId = 36105,
+                Id = 36105,
             },
         });
 
@@ -635,7 +635,7 @@ fetch('https://platform.enjin.io/graphql', {
         CreateTransaction(
           network: ENJIN
           chain: MATRIX
-          transaction: { thawCollection: { collectionId: $collectionId } }
+          transaction: { thawCollection: { id: $collectionId } }
         ) {
           uuid
           action
@@ -660,7 +660,7 @@ axios.post('https://platform.enjin.io/graphql', {
       CreateTransaction(
         network: ENJIN
         chain: MATRIX
-        transaction: { thawCollection: { collectionId: $collectionId } }
+        transaction: { thawCollection: { id: $collectionId } }
       ) {
         uuid
         action
@@ -685,7 +685,7 @@ mutation ThawCollection($collectionId: BigInt!) {
   CreateTransaction(
     network: ENJIN
     chain: MATRIX
-    transaction: { thawCollection: { collectionId: $collectionId } }
+    transaction: { thawCollection: { id: $collectionId } }
   ) {
     uuid
     action

@@ -215,7 +215,7 @@ You'll need this public key to mint tokens to the wallet, and it can also be use
   <TabItem value="graphql" label="GraphQL">
 ```graphql
 query GetManagedWallet {
-  GetManagedWallet(network: CANARY, chain: MATRIX, externalId: "docs-example-player") { #Specify the managed wallet's unique ID
+  GetManagedWallet(externalId: "docs-example-player") { #Specify the managed wallet's unique ID
     publicKey
     externalId
   }
@@ -227,7 +227,7 @@ query GetManagedWallet {
 curl --location 'https://platform.enjin.io/graphql' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Bearer enjin_api_key' \
--d '{"query":"query GetManagedWallet($externalId: String!) {\r\n  GetManagedWallet(network: CANARY, chain: MATRIX, externalId: $externalId) {\r\n    publicKey\r\n    externalId\r\n  }\r\n}","variables":{"externalId":"docs-example-player"}}'
+-d '{"query":"query GetManagedWallet($externalId: String!) {\r\n  GetManagedWallet(externalId: $externalId) {\r\n    publicKey\r\n    externalId\r\n  }\r\n}","variables":{"externalId":"docs-example-player"}}'
 ```
   </TabItem>
   <TabItem value="csharp-sdk" label="c# SDK">
@@ -243,8 +243,6 @@ client.Auth("<your-platform-token>");
 var query = new QueryQueryBuilder()
     .WithGetManagedWallet(
         new ManagedWalletQueryBuilder().WithPublicKey().WithExternalId(),
-        network: Network.Canary,
-        chain: Chain.Matrix,
         externalId: "docs-example-player");
 
 var response = await client.SendQuery(query);
@@ -324,7 +322,7 @@ fetch('https://platform.enjin.io/graphql', {
   body: JSON.stringify({
     query: `
       query GetManagedWallet($externalId: String!) {
-        GetManagedWallet(network: CANARY, chain: MATRIX, externalId: $externalId) {
+        GetManagedWallet(externalId: $externalId) {
           publicKey
           externalId
         }
@@ -346,7 +344,7 @@ const axios = require('axios');
 axios.post('https://platform.enjin.io/graphql', {
   query: `
     query GetManagedWallet($externalId: String!) {
-      GetManagedWallet(network: CANARY, chain: MATRIX, externalId: $externalId) {
+      GetManagedWallet(externalId: $externalId) {
         publicKey
         externalId
       }
@@ -368,7 +366,7 @@ import requests
 
 query = '''
 query GetManagedWallet($externalId: String!) {
-  GetManagedWallet(network: CANARY, chain: MATRIX, externalId: $externalId) {
+  GetManagedWallet(externalId: $externalId) {
     publicKey
     externalId
   }
@@ -922,7 +920,10 @@ mutation SweepManagedWallet($network: Network!, $chain: Chain!, $signerExternalI
     chain: $chain
     signerExternalId: $signerExternalId
     recipient: $recipient
-  )
+  ) {
+    accepted
+    idempotencyPrefix
+  }
 }
 ```
 
@@ -942,7 +943,7 @@ Variables:
 curl --location 'https://platform.enjin.io/graphql' \
 -H 'Content-Type: application/json' \
 -H 'Authorization: Bearer enjin_api_key' \
--d '{"query":"mutation SweepManagedWallet($network: Network!, $chain: Chain!, $signerExternalId: String, $recipient: String!) {\r\n  SweepManagedWallet(network: $network, chain: $chain, signerExternalId: $signerExternalId, recipient: $recipient)\r\n}","variables":{"network":"CANARY","chain":"MATRIX","signerExternalId":"docs-example-player","recipient":"cxLf6yvvtscKrHRfKDphnzsT3eoRY45VbJvqXKub5pmj5mdbQ"}}'
+-d '{"query":"mutation SweepManagedWallet($network: Network!, $chain: Chain!, $signerExternalId: String, $recipient: String!) {\r\n  SweepManagedWallet(network: $network, chain: $chain, signerExternalId: $signerExternalId, recipient: $recipient) {\r\n    accepted\r\n    idempotencyPrefix\r\n  }\r\n}","variables":{"network":"CANARY","chain":"MATRIX","signerExternalId":"docs-example-player","recipient":"cxLf6yvvtscKrHRfKDphnzsT3eoRY45VbJvqXKub5pmj5mdbQ"}}'
 ```
   </TabItem>
   <TabItem value="js" label="Javascript">
@@ -958,7 +959,10 @@ fetch('https://platform.enjin.io/graphql', {
           chain: $chain
           signerExternalId: $signerExternalId
           recipient: $recipient
-        )
+        ) {
+          accepted
+          idempotencyPrefix
+        }
       }
     `,
     variables: {
@@ -985,7 +989,10 @@ axios.post('https://platform.enjin.io/graphql', {
         chain: $chain
         signerExternalId: $signerExternalId
         recipient: $recipient
-      )
+      ) {
+        accepted
+        idempotencyPrefix
+      }
     }
   `,
   variables: {
@@ -1012,7 +1019,10 @@ mutation SweepManagedWallet($network: Network!, $chain: Chain!, $signerExternalI
     chain: $chain
     signerExternalId: $signerExternalId
     recipient: $recipient
-  )
+  ) {
+    accepted
+    idempotencyPrefix
+  }
 }
 '''
 
@@ -1032,7 +1042,7 @@ print(response.json())
   </TabItem>
 </Tabs>
 
-A successful call returns `true`.
+A successful call returns `accepted: true`, along with an `idempotencyPrefix` you can use to correlate the transactions the sweep creates.
 
 :::warning The wallet's fees must be covered
 Sweeping submits on-chain transfers signed by the managed wallet, so those transaction fees have to be paid somehow. Make sure **one** of the following holds, or the sweep will fail with no way to pay for gas:
@@ -1042,7 +1052,7 @@ Sweeping submits on-chain transfers signed by the managed wallet, so those trans
 :::
 
 :::note Runs in the background
-The sweep is processed asynchronously and is **rate-limited to once per hour, per wallet**. The returned `true` confirms the sweep was accepted — not that every asset has arrived yet. Watch for the usual on-chain events (`MultiTokens.Transferred`, `Balances.Transfer`) to know when each transfer finalizes. See [Working with Events](/05-enjin-platform/03-working-with-events.md).
+The sweep is processed asynchronously and is **rate-limited to once per hour, per wallet**. `accepted: true` confirms the sweep was accepted — not that every asset has arrived yet. Watch for the usual on-chain events (`MultiTokens.Transferred`, `Balances.Transfer`) to know when each transfer finalizes. See [Working with Events](/05-enjin-platform/03-working-with-events.md).
 :::
 
 :::info Explore More Arguments

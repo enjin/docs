@@ -136,8 +136,6 @@ Looks up a platform-managed wallet by either `externalId` (the string you set wh
 ```graphql
 query GetManagedWallet {
   GetManagedWallet(
-    network: ENJIN
-    chain: MATRIX
     externalId: "e73f9f38-6832-4822-922b-b9225245ba24"
   ) {
     publicKey
@@ -171,8 +169,6 @@ You can optionally filter to specific `publicKeys` or `externalIds`.
 ```graphql
 query GetManagedWallets {
   GetManagedWallets(
-    network: ENJIN
-    chain: MATRIX
     limit: 15
   ) {
     data {

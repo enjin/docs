@@ -57,7 +57,10 @@ mutation SweepManagedWallet($network: Network!, $chain: Chain!, $signerExternalI
     chain: $chain
     signerExternalId: $signerExternalId
     recipient: $recipient
-  )
+  ) {
+    accepted
+    idempotencyPrefix
+  }
 }
 ```
 
@@ -76,7 +79,10 @@ Variables:
 ```json
 {
   "data": {
-    "SweepManagedWallet": true
+    "SweepManagedWallet": {
+      "accepted": true,
+      "idempotencyPrefix": "9f1c2a6e-4b7d-4c1e-8a35-2d6f0b9e7c11"
+    }
   }
 }
 ```
